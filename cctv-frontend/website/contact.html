@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VisionPulse | Contact Us</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cinematic.css">
+    <link rel="stylesheet" href="inner-pages.css">
+    <link rel="stylesheet" href="contact-room.css">
+
+    <script src="contact-room.js" defer></script>
+
+</head>
+
+<body class="vp-inner-page">
+
+    <main class="vp-page-frame contact-experience">
+
+        <!-- NAVIGATION -->
+
+        <header class="cinema-header">
+
+            <a href="index.html" class="cinema-logo">
+                VISIONPULSE<span></span>
+            </a>
+
+            <nav class="cinema-nav">
+
+                <a href="index.html">Home</a>
+
+                <a href="solution.html">Solution</a>
+
+                <a href="contact.html"
+                   class="selected"
+                   aria-current="page">
+                    Contact Us
+                </a>
+
+            </nav>
+
+            <a href="login.html" class="access-button">
+
+                Login
+                <span>↗</span>
+
+            </a>
+
+        </header>
+
+
+        <!-- CONTACT EXPERIENCE -->
+
+        <section class="contact-stage">
+
+            <!-- LEFT SIDE -->
+
+            <div class="office-column">
+
+                <!-- MINIATURE OFFICE -->
+
+                <div class="office-scene" id="officeScene">
+
+                    <svg
+                        id="officeSvg"
+                        viewBox="0 0 600 370"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="Miniature office with five workers and a scanning CCTV camera"
+                    >
+
+                        <defs>
+
+                            <!-- FLOOR -->
+
+                            <linearGradient
+                                id="floorGradient"
+                                x1="0"
+                                y1="0"
+                                x2="1"
+                                y2="1"
+                            >
+
+                                <stop offset="0%"
+                                      stop-color="#4b4036"/>
+
+                                <stop offset="100%"
+                                      stop-color="#201d1b"/>
+
+                            </linearGradient>
+
+
+                            <!-- LEFT WALL -->
+
+                            <linearGradient
+                                id="leftWall"
+                                x1="0"
+                                y1="0"
+                                x2="1"
+                                y2="1"
+                            >
+
+                                <stop offset="0%"
+                                      stop-color="#40352d"/>
+
+                                <stop offset="100%"
+                                      stop-color="#1b1b1d"/>
+
+                            </linearGradient>
+
+
+                            <!-- RIGHT WALL -->
+
+                            <linearGradient
+                                id="rightWall"
+                                x1="0"
+                                y1="0"
+                                x2="1"
+                                y2="1"
+                            >
+
+                                <stop offset="0%"
+                                      stop-color="#2a2827"/>
+
+                                <stop offset="100%"
+                                      stop-color="#131416"/>
+
+                            </linearGradient>
+
+
+                            <!-- WINDOW -->
+
+                            <linearGradient
+                                id="windowGradient"
+                                x1="0"
+                                y1="0"
+                                x2="0"
+                                y2="1"
+                            >
+
+                                <stop offset="0%"
+                                      stop-color="#172535"/>
+
+                                <stop offset="100%"
+                                      stop-color="#a76b42"/>
+
+                            </linearGradient>
+
+
+                            <!-- CAMERA LIGHT -->
+
+                            <linearGradient
+                                id="beamGradient"
+                                x1="0"
+                                y1="0"
+                                x2="0"
+                                y2="1"
+                            >
+
+                                <stop
+                                    class="beam-color"
+                                    offset="0%"
+                                    stop-color="#ffe4b5"
+                                    stop-opacity=".42"
+                                />
+
+                                <stop
+                                    class="beam-color"
+                                    offset="100%"
+                                    stop-color="#ffe4b5"
+                                    stop-opacity=".035"
+                                />
+
+                            </linearGradient>
+
+
+                            <!-- DESK -->
+
+                            <g id="desk">
+
+                                <ellipse
+                                    cx="0"
+                                    cy="7"
+                                    rx="46"
+                                    ry="13"
+                                    fill="#000"
+                                    opacity=".32"
+                                />
+
+                                <path
+                                    d="M-35 -12V7
+                                       M35 -12V7
+                                       M-5 -2V16"
+                                    stroke="#101113"
+                                    stroke-width="5"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M-46 -20
+                                       L-5 -36
+                                       L46 -17
+                                       L5 0Z"
+                                    fill="#a07855"
+                                    stroke="#d5ae83"
+                                    stroke-width=".8"
+                                />
+
+                                <path
+                                    d="M-46 -20
+                                       L5 0
+                                       V5
+                                       L-46 -15Z"
+                                    fill="#5b402d"
+                                />
+
+                                <path
+                                    d="M5 0
+                                       L46 -17
+                                       V-12
+                                       L5 5Z"
+                                    fill="#37291f"
+                                />
+
+                                <!-- COMPUTER -->
+
+                                <path
+                                    d="M0 -22V-39"
+                                    stroke="#161719"
+                                    stroke-width="4"
+                                />
+
+                                <rect
+                                    x="-18"
+                                    y="-60"
+                                    width="36"
+                                    height="25"
+                                    rx="3"
+                                    fill="#0d1014"
+                                    stroke="#797570"
+                                />
+
+                                <rect
+                                    x="-15"
+                                    y="-57"
+                                    width="30"
+                                    height="19"
+                                    rx="1"
+                                    fill="#26343b"
+                                    class="monitor-screen"
+                                />
+
+                                <path
+                                    d="M-11 -52H9
+                                       M-11 -48H3
+                                       M-11 -44H12"
+                                    stroke="#dfb58e"
+                                    stroke-width="1.4"
+                                    opacity=".8"
+                                />
+
+                                <!-- KEYBOARD -->
+
+                                <path
+                                    d="M-12 -15
+                                       L3 -21
+                                       L18 -15
+                                       L3 -9Z"
+                                    fill="#28292b"
+                                    stroke="#7c7772"
+                                    stroke-width=".7"
+                                />
+
+                                <!-- COFFEE MUG -->
+
+                                <rect
+                                    x="23"
+                                    y="-28"
+                                    width="7"
+                                    height="9"
+                                    rx="2"
+                                    fill="#e9d8c3"
+                                />
+
+                            </g>
+
+
+                            <!-- OFFICE CHAIR -->
+
+                            <g id="chair">
+
+                                <ellipse
+                                    cx="0"
+                                    cy="0"
+                                    rx="14"
+                                    ry="5"
+                                    fill="#08090a"
+                                />
+
+                                <path
+                                    d="M0 -2V-19"
+                                    stroke="#515154"
+                                    stroke-width="3"
+                                />
+
+                                <rect
+                                    x="-13"
+                                    y="-24"
+                                    width="26"
+                                    height="8"
+                                    rx="4"
+                                    fill="#303237"
+                                />
+
+                                <rect
+                                    x="-11"
+                                    y="-43"
+                                    width="22"
+                                    height="23"
+                                    rx="6"
+                                    fill="#27292e"
+                                    stroke="#49494b"
+                                />
+
+                            </g>
+
+
+                            <!-- WORKING STICKMAN -->
+
+                            <g id="officeWorker">
+
+                                <g class="working-body">
+
+                                    <circle
+                                        cx="0"
+                                        cy="-48"
+                                        r="7"
+                                        fill="#f0e7db"
+                                    />
+
+                                    <path
+                                        d="M0 -40
+                                           L2 -23
+                                           L13 -20
+                                           L16 -5"
+                                        fill="none"
+                                        stroke="#e7ded1"
+                                        stroke-width="4"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+
+                                    <path
+                                        d="M2 -23
+                                           L-7 -17
+                                           L-4 -4"
+                                        fill="none"
+                                        stroke="#c9bcac"
+                                        stroke-width="3.5"
+                                        stroke-linecap="round"
+                                    />
+
+                                    <g class="typing-arm">
+
+                                        <path
+                                            d="M0 -35
+                                               L8 -28
+                                               L19 -32"
+                                            fill="none"
+                                            stroke="#eee4d5"
+                                            stroke-width="3.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+
+                                    </g>
+
+                                </g>
+
+                            </g>
+
+
+                            <!-- PLANT -->
+
+                            <g id="plant">
+
+                                <path
+                                    d="M-10 -15
+                                       H10
+                                       L7 0
+                                       H-7Z"
+                                    fill="#956448"
+                                />
+
+                                <path
+                                    d="M0 -15V-45"
+                                    stroke="#6a8d66"
+                                    stroke-width="2"
+                                />
+
+                                <ellipse
+                                    cx="-7"
+                                    cy="-30"
+                                    rx="6"
+                                    ry="13"
+                                    fill="#48694d"
+                                    transform="rotate(-35 -7 -30)"
+                                />
+
+                                <ellipse
+                                    cx="8"
+                                    cy="-37"
+                                    rx="6"
+                                    ry="14"
+                                    fill="#75916a"
+                                    transform="rotate(35 8 -37)"
+                                />
+
+                                <ellipse
+                                    cx="0"
+                                    cy="-47"
+                                    rx="5"
+                                    ry="12"
+                                    fill="#66875d"
+                                />
+
+                            </g>
+
+                        </defs>
+
+
+                        <!-- ROOM SHADOW -->
+
+                        <ellipse
+                            cx="300"
+                            cy="274"
+                            rx="245"
+                            ry="64"
+                            fill="#000"
+                            opacity=".5"
+                        />
+
+
+                        <!-- FLOOR FOUNDATION -->
+
+                        <path
+                            d="M48 218
+                               L300 112
+                               L552 218
+                               L300 340Z"
+                            fill="#101113"
+                            stroke="#695442"
+                            stroke-width="1.5"
+                        />
+
+                        <path
+                            d="M48 208
+                               L300 102
+                               L552 208
+                               L300 330Z"
+                            fill="url(#floorGradient)"
+                            stroke="#8a7057"
+                            stroke-width="1.5"
+                        />
+
+
+                        <!-- FLOOR TILES -->
+
+                        <g
+                            stroke="#e6c4a5"
+                            stroke-opacity=".11"
+                            stroke-width="1"
+                        >
+
+                            <path d="M90 190L342 310"/>
+                            <path d="M132 173L384 290"/>
+                            <path d="M174 155L426 269"/>
+                            <path d="M216 137L468 249"/>
+                            <path d="M258 120L510 228"/>
+
+                            <path d="M90 228L342 120"/>
+                            <path d="M132 249L384 137"/>
+                            <path d="M174 269L426 155"/>
+                            <path d="M216 290L468 173"/>
+                            <path d="M258 310L510 190"/>
+
+                        </g>
+
+
+                        <!-- LEFT WALL -->
+
+                        <path
+                            d="M48 208
+                               L48 102
+                               L300 12
+                               L300 102Z"
+                            fill="url(#leftWall)"
+                            stroke="#6c5645"
+                            stroke-width="1.3"
+                        />
+
+
+                        <!-- RIGHT WALL -->
+
+                        <path
+                            d="M300 12
+                               L552 102
+                               L552 208
+                               L300 102Z"
+                            fill="url(#rightWall)"
+                            stroke="#564537"
+                            stroke-width="1.3"
+                        />
+
+
+                        <!-- WINDOW -->
+
+                        <path
+                            d="M83 115
+                               L203 70
+                               V125
+                               L83 174Z"
+                            fill="url(#windowGradient)"
+                            stroke="#8a7766"
+                            stroke-width="3"
+                        />
+
+                        <g stroke="#282725" stroke-width="3">
+
+                            <path d="M123 100V158"/>
+                            <path d="M163 85V141"/>
+                            <path d="M83 144L203 97"/>
+
+                        </g>
+
+
+                        <!-- WALL DISPLAY -->
+
+                        <path
+                            d="M380 65
+                               L487 102
+                               V147
+                               L380 107Z"
+                            fill="#101215"
+                            stroke="#66594d"
+                            stroke-width="2"
+                        />
+
+                        <g
+                            stroke="#d9ac82"
+                            stroke-width="2"
+                            opacity=".8"
+                        >
+
+                            <path d="M394 82L460 105"/>
+                            <path d="M394 89L446 107"/>
+                            <path d="M394 96L468 123"/>
+
+                        </g>
+
+
+                        <!-- AMBIENT WALL LIGHTS -->
+
+                        <path
+                            d="M52 105L298 17L548 105"
+                            stroke="#efbc8a"
+                            stroke-width="2"
+                            opacity=".65"
+                            fill="none"
+                        />
+
+
+                        <!-- OFFICE PLANTS -->
+
+                        <use href="#plant" x="86" y="199"/>
+                        <use href="#plant" x="509" y="199"/>
+
+
+                        <!-- WORKSTATION 01 -->
+
+                        <g class="station station-one">
+
+                            <use href="#desk" x="225" y="163"/>
+
+                            <use href="#chair" x="199" y="179"/>
+
+                            <use href="#officeWorker" x="199" y="179"/>
+
+                        </g>
+
+
+                        <!-- WORKSTATION 02 -->
+
+                        <g class="station station-two">
+
+                            <use href="#desk" x="376" y="166"/>
+
+                            <use href="#chair" x="350" y="182"/>
+
+                            <use href="#officeWorker" x="350" y="182"/>
+
+                        </g>
+
+
+                        <!-- WORKSTATION 03 -->
+
+                        <g class="station station-three">
+
+                            <use href="#desk" x="165" y="229"/>
+
+                            <use href="#chair" x="139" y="245"/>
+
+                            <use href="#officeWorker" x="139" y="245"/>
+
+                        </g>
+
+
+                        <!-- WORKSTATION 04 -->
+
+                        <g class="station station-four">
+
+                            <use href="#desk" x="445" y="229"/>
+
+                            <use href="#chair" x="419" y="245"/>
+
+                            <use href="#officeWorker" x="419" y="245"/>
+
+                        </g>
+
+
+                        <!-- WORKSTATION 05 -->
+
+                        <use href="#desk" x="326" y="265"/>
+
+                        <use href="#chair" x="300" y="281"/>
+
+                        <g id="seatedWorker">
+
+                            <use
+                                href="#officeWorker"
+                                x="300"
+                                y="281"
+                            />
+
+                        </g>
+
+
+                        <!-- ROOM EXIT -->
+
+                        <path
+                            d="M276 319
+                               L300 330
+                               L324 319"
+                            fill="none"
+                            stroke="#ebbb8b"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                        />
+
+
+                        <!-- CAMERA FLASHLIGHT -->
+
+                        <g id="cameraLight">
+
+                            <path
+                                id="lightBeam"
+                                d="M300 62L170 234L350 234Z"
+                                fill="url(#beamGradient)"
+                            />
+
+                            <ellipse
+                                id="lightSpot"
+                                cx="260"
+                                cy="234"
+                                rx="85"
+                                ry="24"
+                                fill="#ffe1a9"
+                                opacity=".14"
+                            />
+
+                        </g>
+
+
+                        <!-- CCTV CAMERA -->
+
+                        <g id="securityCamera">
+
+                            <!-- Mount -->
+
+                            <rect
+                                x="285"
+                                y="19"
+                                width="30"
+                                height="10"
+                                rx="4"
+                                fill="#92877b"
+                            />
+
+                            <rect
+                                x="296"
+                                y="25"
+                                width="8"
+                                height="18"
+                                rx="3"
+                                fill="#a49c90"
+                            />
+
+                            <!-- Rotating head -->
+
+                            <g id="cameraHead">
+
+                                <rect
+                                    x="277"
+                                    y="37"
+                                    width="46"
+                                    height="26"
+                                    rx="9"
+                                    fill="#d4d0c7"
+                                    stroke="#efebe1"
+                                />
+
+                                <rect
+                                    x="279"
+                                    y="42"
+                                    width="42"
+                                    height="21"
+                                    rx="8"
+                                    fill="#25272a"
+                                />
+
+                                <circle
+                                    cx="300"
+                                    cy="52"
+                                    r="9"
+                                    fill="#101317"
+                                    stroke="#818791"
+                                    stroke-width="2"
+                                />
+
+                                <circle
+                                    cx="300"
+                                    cy="52"
+                                    r="5"
+                                    fill="#415866"
+                                />
+
+                                <circle
+                                    cx="298"
+                                    cy="50"
+                                    r="2"
+                                    fill="#b3dcf0"
+                                />
+
+                                <circle
+                                    id="cameraLed"
+                                    cx="314"
+                                    cy="52"
+                                    r="2.5"
+                                    fill="#ff5045"
+                                />
+
+                            </g>
+
+                        </g>
+
+                    </svg>
+
+
+                    <!-- RECORDING STATUS -->
+
+                    <div class="room-status">
+
+                        <span class="record-dot"></span>
+
+                        <span id="cameraStatus">
+                            REC
+                        </span>
+
+                    </div>
+
+                    <div class="room-camera-name">
+                        CAM 01
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT BUTTONS -->
+
+                <div class="room-contact-buttons">
+
+                    <!-- EMAIL BUTTON -->
+
+                    <a
+                        href="mailto:sabirshaikh.2kk7@gmail.com"
+                        class="room-contact-button"
+                        data-contact="email"
+                    >
+
+                        <div class="room-contact-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="14"
+                                    rx="3"
+                                />
+
+                                <path d="M4 7L12 13L20 7"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="room-contact-text">
+
+                            <small>EMAIL US</small>
+
+                            <strong>
+                                sabirshaikh.2kk7@gmail.com
+                            </strong>
+
+                        </div>
+
+                        <div class="room-contact-arrow">
+                            ↗
+                        </div>
+
+                    </a>
+
+
+                    <!-- WHATSAPP BUTTON -->
+
+                    <a
+                        href="https://wa.me/919326968135"
+                        class="room-contact-button"
+                        data-contact="whatsapp"
+                    >
+
+                        <div class="room-contact-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path
+                                    d="M21 11.5
+                                    A9 9 0 0 1 7.5 19.3
+                                    L3 21
+                                    L4.5 16.5
+                                    A9 9 0 1 1 21 11.5Z"
+                                />
+
+                                <path
+                                    d="M8 7
+                                    L10 10
+                                    L9 11
+                                    Q10 14 13 15
+                                    L14 14
+                                    L17 16
+                                    Q17 18 15 18
+                                    Q8 16 7 9
+                                    Q7 7 8 7Z"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                        <div class="room-contact-text">
+
+                            <small>WHATSAPP</small>
+
+                            <strong>9326968135</strong>
+
+                        </div>
+
+                        <div class="room-contact-arrow">
+                            ↗
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- WALKING STICKMAN -->
+
+                <div
+                    id="walkingWorker"
+                    class="walking-worker"
+                    aria-hidden="true"
+                >
+
+                    <svg
+                        viewBox="0 0 44 66"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <ellipse
+                            cx="22"
+                            cy="63"
+                            rx="15"
+                            ry="3"
+                            fill="#000"
+                            opacity=".45"
+                        />
+
+                        <g id="workerBody">
+
+                            <!-- HEAD -->
+
+                            <circle
+                                cx="22"
+                                cy="10"
+                                r="7"
+                                fill="#f4e8d7"
+                            />
+
+                            <!-- BODY -->
+
+                            <path
+                                d="M22 19V38"
+                                stroke="#f4e8d7"
+                                stroke-width="4"
+                                stroke-linecap="round"
+                            />
+
+                            <!-- ARMS -->
+
+                            <path
+                                id="leftArm"
+                                d="M22 22L13 37"
+                                stroke="#d7c5b0"
+                                stroke-width="3.5"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                id="rightArm"
+                                d="M22 22L31 37"
+                                stroke="#f4e8d7"
+                                stroke-width="3.5"
+                                stroke-linecap="round"
+                            />
+
+                            <!-- LEGS -->
+
+                            <path
+                                id="leftLeg"
+                                d="M22 38L17 60"
+                                stroke="#d7c5b0"
+                                stroke-width="4"
+                                stroke-linecap="round"
+                            />
+
+                            <path
+                                id="rightLeg"
+                                d="M22 38L27 60"
+                                stroke="#f4e8d7"
+                                stroke-width="4"
+                                stroke-linecap="round"
+                            />
+
+                        </g>
+
+                    </svg>
+
+                </div>
+
+                <p
+                    id="animationStatus"
+                    class="animation-status"
+                    role="status"
+                ></p>
+
+            </div>
+
+
+            <!-- RIGHT CONTACT FORM -->
+
+            <div class="vp-message-card">
+
+                <div class="vp-message-heading">
+
+                    <div class="vp-inner-eyebrow">
+                        GET IN TOUCH
+                    </div>
+
+                    <h2>Send a message</h2>
+
+                    <p>
+                        We'd love to hear from you.
+                    </p>
+
+                </div>
+
+                <form id="roomContactForm">
+
+                    <div class="vp-input-group">
+
+                        <label for="contactName">
+                            Full name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contactName"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="vp-input-group">
+
+                        <label for="contactEmail">
+                            Email address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="contactEmail"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="vp-input-group">
+
+                        <label for="contactSubject">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contactSubject"
+                            name="subject"
+                            placeholder="How can we help?"
+                            maxlength="120"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="vp-input-group">
+
+                        <label for="contactMessage">
+                            Message
+                        </label>
+
+                        <textarea
+                            id="contactMessage"
+                            name="message"
+                            rows="5"
+                            placeholder="Write your message..."
+                            maxlength="3000"
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="vp-message-button"
+                    >
+
+                        Prepare Email
+
+                        <span>↗</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+<script src="bridge.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1337 @@
+/* ==========================================
+   VISIONPULSE SOLUTION ANIMATIONS
+========================================== */
+
+:root {
+
+    --vp-gold: #edc3a1;
+
+    --vp-gold-light: #fff0d8;
+
+    --vp-gold-dark: #bc7d57;
+
+    --vp-orbit-bg: #09090a;
+
+    --vp-orbit-text: #f6f3ee;
+
+    --vp-orbit-muted: #a29c96;
+
+}
+
+
+/* ==========================================
+   HERO LETTER GLOW
+========================================== */
+
+.vp-glow-heading {
+
+    position: relative;
+
+    text-align: center;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: clamp(50px, 6.9vw, 132px);
+
+    line-height: 1.05;
+
+    letter-spacing: -.075em;
+
+    font-weight: 500;
+
+    margin: 20px auto 30px;
+
+    width: fit-content;
+
+    max-width: 100%;
+
+    background: none !important;
+
+    -webkit-text-fill-color: initial;
+
+}
+
+.vp-glow-heading .vp-glow-line {
+
+    display: block;
+
+    white-space: nowrap;
+
+    position: relative;
+
+    background: none !important;
+
+    -webkit-text-fill-color: initial;
+
+}
+
+.vp-glow-heading .vp-first-line {
+
+    color: #f7f6f4;
+
+    font-weight: 500;
+
+}
+
+.vp-glow-heading .vp-second-line {
+
+    margin-top: 5px;
+
+    font-weight: 700;
+
+    color: #e4b28d;
+
+}
+
+
+/* Individual letters */
+
+.vp-glow-heading .vp-letter {
+
+    display: inline;
+
+    position: relative;
+
+    color: var(--letter-color);
+
+    -webkit-text-fill-color: currentColor;
+
+    background: none;
+
+    text-shadow: none;
+
+    transition: none !important;
+
+}
+
+
+/* Active glowing character */
+
+.vp-glow-heading .vp-letter.is-glowing {
+
+    color: #fff9ec !important;
+
+    -webkit-text-fill-color: #fff9ec !important;
+
+    text-shadow:
+
+        0 0 5px rgba(255,244,218,.95),
+
+        0 0 13px rgba(255,218,170,.85),
+
+        0 0 27px rgba(255,180,105,.65),
+
+        0 0 50px rgba(255,157,75,.38),
+
+        0 0 85px rgba(255,145,65,.20);
+
+}
+
+
+/* ==========================================
+   ORBIT MAIN SECTION
+========================================== */
+
+.vp-orbit-section {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+
+    min-height: 100svh;
+
+    padding: 65px 0 75px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: #09090a;
+
+    scroll-margin-top: 70px;
+
+}
+
+
+/* ==========================================
+   CINEMATIC BACKGROUND
+========================================== */
+
+.vp-orbit-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 50% 49%,
+
+            rgba(170,101,53,.13),
+
+            transparent 43%
+
+        ),
+
+        radial-gradient(
+
+            ellipse at 50% 68%,
+
+            rgba(109,65,39,.075),
+
+            transparent 55%
+
+        ),
+
+        #09090a;
+
+}
+
+.vp-orbit-section::before {
+
+    content: "";
+
+    width: 75%;
+
+    height: 1px;
+
+    position: absolute;
+
+    top: 0;
+
+    left: 12.5%;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.12),
+
+        transparent
+
+    );
+
+}
+
+
+/* ==========================================
+   ORBIT 3D STAGE
+========================================== */
+
+.vp-orbit-stage {
+
+    position: relative;
+
+    width: min(1440px, 96%);
+
+    height: clamp(650px, 80svh, 900px);
+
+    margin: auto;
+
+    perspective: 1500px;
+
+    isolation: isolate;
+
+}
+
+
+/* ==========================================
+   ORBITAL PATHS
+========================================== */
+
+.vp-orbit-path {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    transform: translate(-50%, -50%);
+
+}
+
+.path-one {
+
+    width: 77%;
+
+    height: 65%;
+
+    border: 1px solid rgba(239,199,168,.085);
+
+}
+
+.path-two {
+
+    width: 82%;
+
+    height: 71%;
+
+    border: 1px dashed rgba(239,199,168,.065);
+
+}
+
+.path-three {
+
+    width: 66%;
+
+    height: 54%;
+
+    border: 1px solid rgba(255,255,255,.035);
+
+}
+
+
+/* ==========================================
+   CENTRE TYPOGRAPHY
+========================================== */
+
+.vp-orbit-centre {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(560px, 46%);
+
+    text-align: center;
+
+    z-index: 50;
+
+    pointer-events: none;
+
+}
+
+.vp-orbit-eyebrow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+
+    font-size: 10px;
+
+    font-family: monospace;
+
+    color: #d5ae8e;
+
+    letter-spacing: .24em;
+
+}
+
+.vp-orbit-eyebrow span {
+
+    width: 5px;
+
+    height: 5px;
+
+    background: #e8b995;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 0 8px #e8b99590,
+
+        0 0 20px #e8b99545;
+
+}
+
+.vp-orbit-centre h2 {
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: clamp(35px, 3.55vw, 66px);
+
+    color: #f8f6f3;
+
+    line-height: 1.12;
+
+    font-weight: 500;
+
+    letter-spacing: -.065em;
+
+    margin: 0;
+
+    text-shadow: 0 4px 30px #000;
+
+}
+
+.vp-orbit-centre h2 em {
+
+    font-style: normal;
+
+    font-weight: 700;
+
+    background: linear-gradient(
+
+        105deg,
+
+        #fff1dc,
+
+        #edc3a1,
+
+        #bd7c56
+
+    );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+.vp-orbit-centre p {
+
+    color: #928c85;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.75;
+
+    max-width: 350px;
+
+    margin: 20px auto 0;
+
+}
+
+
+/* ==========================================
+   ROTATING CARDS
+========================================== */
+
+.vp-orbit-cards {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+}
+
+.vp-orbit-card {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    width: 168px;
+
+    height: 145px;
+
+    padding: 18px 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    border: 1px solid rgba(239,199,168,.19);
+
+    border-radius: 22px;
+
+    background:
+
+        linear-gradient(
+
+            145deg,
+
+            rgba(43,38,34,.96),
+
+            rgba(19,19,20,.97) 55%,
+
+            rgba(28,22,19,.97)
+
+        );
+
+    box-shadow:
+
+        0 20px 50px rgba(0,0,0,.4),
+
+        0 0 25px rgba(215,149,94,.055),
+
+        inset 0 1px 0 rgba(255,255,255,.075);
+
+    backdrop-filter: blur(18px);
+
+    color: #f8f3ed;
+
+    pointer-events: auto;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transform-origin: center;
+
+    will-change: transform, opacity;
+
+    font-family: "DM Sans", sans-serif;
+
+    transition:
+
+        border-color .35s ease,
+
+        box-shadow .35s ease,
+
+        background-color .35s ease;
+
+}
+
+
+/* Card surface reflection */
+
+.vp-orbit-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 20% 0%,
+
+            rgba(255,218,177,.10),
+
+            transparent 60%
+
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* Metallic top edge */
+
+.vp-orbit-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 20%;
+
+    width: 60%;
+
+    height: 1px;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,214,166,.55),
+
+        transparent
+
+    );
+
+}
+
+
+/* Card number */
+
+.vp-orbit-number {
+
+    position: absolute;
+
+    top: 12px;
+
+    right: 14px;
+
+    font-size: 9px;
+
+    font-family: monospace;
+
+    letter-spacing: .08em;
+
+    color: #8c7665;
+
+}
+
+
+/* ==========================================
+   FEATURE ICONS
+========================================== */
+
+.vp-orbit-icon {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 49px;
+
+    height: 49px;
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(239,199,168,.18);
+
+    background: linear-gradient(
+
+        145deg,
+
+        rgba(239,199,168,.13),
+
+        rgba(239,199,168,.025)
+
+    );
+
+    color: #efc7a8;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.07),
+
+        0 0 20px rgba(239,199,168,.06);
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease;
+
+}
+
+.vp-orbit-icon svg {
+
+    width: 25px;
+
+    height: 25px;
+
+    stroke-width: 1.5;
+
+}
+
+.vp-orbit-title {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #f1ede8;
+
+    line-height: 1.3;
+
+    text-align: center;
+
+}
+
+.vp-orbit-category {
+
+    font-family: monospace;
+
+    font-size: 9px;
+
+    letter-spacing: .15em;
+
+    color: #a48a74;
+
+}
+
+
+/* ==========================================
+   CARD HOVER EFFECTS
+========================================== */
+
+.vp-orbit-card:hover,
+.vp-orbit-card:focus-visible {
+
+    outline: none;
+
+    border-color: rgba(239,199,168,.65);
+
+    box-shadow:
+
+        0 25px 60px rgba(0,0,0,.5),
+
+        0 0 35px rgba(232,167,105,.20),
+
+        inset 0 1px 0 rgba(255,255,255,.15);
+
+}
+
+.vp-orbit-card:hover .vp-orbit-icon,
+.vp-orbit-card:focus-visible .vp-orbit-icon {
+
+    transform: translateY(-3px) scale(1.08);
+
+    box-shadow:
+
+        0 0 25px rgba(239,199,168,.20);
+
+}
+
+
+/* ==========================================
+   BACKGROUND PARTICLES
+========================================== */
+
+.vp-orbit-particles {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+.vp-orbit-particle {
+
+    position: absolute;
+
+    width: 2px;
+
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #e4b38b;
+
+    opacity: .2;
+
+    animation:
+
+        vp-particle-float
+
+        var(--duration)
+
+        ease-in-out
+
+        infinite;
+
+    animation-delay: var(--delay);
+
+}
+
+@keyframes vp-particle-float {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+        opacity: .12;
+
+    }
+
+    50% {
+
+        transform: translateY(-16px);
+
+        opacity: .45;
+
+    }
+
+}
+
+
+/* ==========================================
+   ORBIT CONTROLS
+========================================== */
+
+.vp-orbit-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    position: relative;
+
+    z-index: 100;
+
+    color: #85786c;
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .14em;
+
+}
+
+.vp-control-line {
+
+    width: 45px;
+
+    height: 1px;
+
+    background: rgba(239,199,168,.19);
+
+}
+
+#orbitToggle {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: #efc7a8;
+
+    border: 1px solid #ffffff18;
+
+    background: #ffffff06;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+
+}
+
+#orbitToggle:hover {
+
+    background: #efc7a818;
+
+    border-color: #efc7a855;
+
+}
+
+#orbitToggle svg {
+
+    width: 16px;
+
+    height: 16px;
+
+}
+
+
+/* ==========================================
+   FEATURE DETAILS MODAL
+========================================== */
+
+.vp-feature-dialog {
+
+    position: fixed;
+
+    width: min(450px, 90vw);
+
+    margin: auto;
+
+    padding: 40px;
+
+    border-radius: 28px;
+
+    border: 1px solid #efc7a830;
+
+    color: white;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at top left,
+
+            #35271e,
+
+            transparent 65%
+
+        ),
+
+        #131313;
+
+    box-shadow:
+
+        0 40px 100px #000b,
+
+        inset 0 1px 0 #ffffff12;
+
+}
+
+.vp-feature-dialog[open] {
+
+    animation: vp-dialog-open .35s ease;
+
+}
+
+.vp-feature-dialog::backdrop {
+
+    background: rgba(0,0,0,.72);
+
+    backdrop-filter: blur(10px);
+
+}
+
+@keyframes vp-dialog-open {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px) scale(.95);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+.vp-dialog-close {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 20px;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 36px;
+
+    height: 36px;
+
+    border: 1px solid #ffffff18;
+
+    border-radius: 50%;
+
+    background: #ffffff05;
+
+    color: #eee;
+
+    cursor: pointer;
+
+}
+
+.vp-dialog-close svg {
+
+    width: 18px;
+
+}
+
+.vp-dialog-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 18px;
+
+    background: #efc7a810;
+
+    border: 1px solid #efc7a830;
+
+    color: #efc7a8;
+
+    margin-bottom: 25px;
+
+}
+
+.vp-dialog-icon svg {
+
+    width: 30px;
+
+    height: 30px;
+
+}
+
+.vp-dialog-category {
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    letter-spacing: .2em;
+
+    color: #c29c7e;
+
+    margin-bottom: 12px;
+
+}
+
+.vp-feature-dialog h3 {
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 30px;
+
+    font-weight: 600;
+
+    letter-spacing: -.04em;
+
+    margin-bottom: 15px;
+
+}
+
+.vp-feature-dialog p {
+
+    font-size: 15px;
+
+    color: #b0a8a1;
+
+    line-height: 1.8;
+
+}
+
+.vp-dialog-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 25px;
+
+}
+
+.vp-dialog-tags span {
+
+    padding: 8px 13px;
+
+    background: #ffffff05;
+
+    border: 1px solid #ffffff12;
+
+    border-radius: 50px;
+
+    color: #d4c5ba;
+
+    font-size: 11px;
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .vp-orbit-stage {
+
+        height: 650px;
+
+    }
+
+    .vp-orbit-card {
+
+        width: 135px;
+
+        height: 125px;
+
+        border-radius: 18px;
+
+        gap: 7px;
+
+    }
+
+    .vp-orbit-icon {
+
+        width: 42px;
+
+        height: 42px;
+
+    }
+
+    .vp-orbit-icon svg {
+
+        width: 22px;
+
+        height: 22px;
+
+    }
+
+    .vp-orbit-title {
+
+        font-size: 12px;
+
+    }
+
+    .vp-orbit-centre h2 {
+
+        font-size: 38px;
+
+    }
+
+    .vp-orbit-centre p {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .vp-glow-heading {
+
+        font-size: clamp(36px, 10vw, 66px);
+
+        letter-spacing: -.06em;
+
+    }
+
+    .vp-orbit-section {
+
+        min-height: auto;
+
+        padding: 50px 0 65px;
+
+    }
+
+    .vp-orbit-stage {
+
+        width: 100%;
+
+        height: 590px;
+
+    }
+
+    .vp-orbit-centre {
+
+        width: 65%;
+
+    }
+
+    .vp-orbit-centre h2 {
+
+        font-size: clamp(23px, 5.7vw, 34px);
+
+    }
+
+    .vp-orbit-centre p {
+
+        font-size: 11px;
+
+        line-height: 1.6;
+
+        margin-top: 14px;
+
+        max-width: 180px;
+
+    }
+
+    .vp-orbit-eyebrow {
+
+        font-size: 7px;
+
+        letter-spacing: .12em;
+
+        margin-bottom: 12px;
+
+    }
+
+    .vp-orbit-card {
+
+        width: 98px;
+
+        height: 94px;
+
+        padding: 8px;
+
+        border-radius: 15px;
+
+        gap: 6px;
+
+    }
+
+    .vp-orbit-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        border-radius: 10px;
+
+    }
+
+    .vp-orbit-icon svg {
+
+        width: 19px;
+
+        height: 19px;
+
+    }
+
+    .vp-orbit-title {
+
+        font-size: 10px;
+
+        line-height: 1.25;
+
+    }
+
+    .vp-orbit-number,
+    .vp-orbit-category {
+
+        display: none;
+
+    }
+
+    .path-one {
+
+        width: 72%;
+
+        height: 77%;
+
+    }
+
+    .path-two {
+
+        width: 78%;
+
+        height: 83%;
+
+    }
+
+    .path-three {
+
+        width: 62%;
+
+        height: 68%;
+
+    }
+
+    .vp-orbit-controls {
+
+        gap: 10px;
+
+        font-size: 8px;
+
+    }
+
+    .vp-control-line {
+
+        width: 25px;
+
+    }
+
+    .vp-feature-dialog {
+
+        padding: 30px;
+
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .vp-orbit-card {
+
+        width: 80px;
+
+        height: 82px;
+
+    }
+
+    .vp-orbit-centre {
+
+        width: 56%;
+
+    }
+
+    .vp-orbit-centre h2 {
+
+        font-size: 21px;
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vp-orbit-particle {
+
+        animation: none;
+
+    }
+
+    .vp-orbit-card,
+    .vp-feature-dialog {
+
+        transition: none;
+
+        animation: none;
+
+    }
+
+}

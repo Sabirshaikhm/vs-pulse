@@ -1,0 +1,789 @@
+/* =========================================
+   VISIONPULSE ACCOUNT EXPERIENCE
+========================================= */
+
+:root {
+    --vp-cyan: #65efdd;
+    --vp-purple: #a18cff;
+    --vp-ice: #edf7ff;
+    --vp-muted: #a8bfd2;
+    --vp-navy: #091521;
+}
+
+/* =========================================
+   FULL SCREEN LOGIN
+========================================= */
+
+/* Only affect the login/signup screen */
+
+[data-testid="stMainBlockContainer"]:has(.st-key-vp_auth_screen) {
+    max-width: none !important;
+    width: 100% !important;
+
+    padding: 18px clamp(20px, 4vw, 80px) !important;
+    margin: 0 !important;
+
+    min-height: 100dvh !important;
+    box-sizing: border-box !important;
+}
+
+.stApp:has(.st-key-vp_auth_screen) [data-testid="stSidebar"],
+.stApp:has(.st-key-vp_auth_screen) [data-testid="stHeader"] {
+    display: none !important;
+}
+
+.stApp:has(.st-key-vp_auth_screen) [data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(
+            ellipse at 15% 45%,
+            rgba(22, 120, 143, .23),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 85% 60%,
+            rgba(87, 57, 162, .18),
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #07121e,
+            #101d30 55%,
+            #0a1423
+        ) !important;
+
+    min-height: 100dvh !important;
+}
+
+.st-key-vp_auth_screen {
+    min-height: calc(100dvh - 36px) !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+.st-key-vp_auth_screen > [data-testid="stHorizontalBlock"],
+.st-key-vp_auth_screen [data-testid="stHorizontalBlock"] {
+    align-items: center !important;
+    gap: clamp(20px, 4vw, 72px) !important;
+}
+
+/* =========================================
+   CINEMATIC SHOWCASE
+========================================= */
+
+.vp-showcase {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: clamp(380px, 72dvh, 760px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: clamp(18px, 2.2vw, 42px);
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    background:
+        radial-gradient(
+            ellipse at 47% 34%,
+            rgba(29, 198, 203, .17),
+            transparent 43%
+        ),
+        radial-gradient(
+            ellipse at 72% 42%,
+            rgba(145, 89, 255, .17),
+            transparent 43%
+        ),
+        linear-gradient(
+            150deg,
+            rgba(23, 52, 72, .73),
+            rgba(11, 23, 41, .72)
+        );
+
+    border: 1px solid rgba(156, 216, 255, .19);
+
+    box-shadow:
+        inset 0 1px 0 rgba(235, 252, 255, .12),
+        0 24px 70px rgba(0, 5, 16, .33);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.vp-showcase-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(122, 213, 239, .055) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(122, 213, 239, .055) 1px,
+            transparent 1px
+        );
+
+    background-size: 38px 38px;
+    mask-image: linear-gradient(black, transparent 85%);
+}
+
+.vp-showcase-label {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--vp-cyan);
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.vp-live-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--vp-cyan);
+
+    box-shadow:
+        0 0 9px var(--vp-cyan),
+        0 0 20px rgba(101, 239, 221, .45);
+}
+
+/* =========================================
+   3D LENS STAGE
+========================================= */
+
+.vp-lens-stage {
+    position: absolute;
+    top: 8%;
+    left: 0;
+
+    width: 100%;
+    height: 64%;
+
+    display: grid;
+    place-items: center;
+
+    perspective: 1100px;
+    pointer-events: none;
+}
+
+.vp-lens-halo {
+    position: absolute;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(34, 225, 222, .22),
+        rgba(127, 76, 235, .12) 38%,
+        transparent 69%
+    );
+
+    filter: blur(22px);
+    animation: vpHalo 5s ease-in-out infinite;
+}
+
+.vp-ring {
+    position: absolute;
+    border-radius: 50%;
+    aspect-ratio: 1;
+
+    pointer-events: none;
+}
+
+.vp-ring-outer {
+    width: 83%;
+    max-width: 440px;
+
+    border: 1px solid rgba(117, 215, 249, .26);
+    transform: rotateX(64deg) rotateZ(-22deg);
+
+    box-shadow:
+        0 0 22px rgba(68, 205, 229, .12);
+}
+
+.vp-ring-middle {
+    width: 66%;
+    max-width: 350px;
+
+    border: 1px solid rgba(164, 140, 255, .28);
+    transform: rotateX(50deg) rotateZ(27deg);
+}
+
+/* =========================================
+   MOVING LENS
+
+   Left, right, up and down movement
+========================================= */
+
+.vp-moving-lens {
+    position: relative;
+
+    width: clamp(145px, 17vw, 285px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle,
+        #10212d 0px,
+        #10212d 3px,
+        #344c5e 4px,
+        #0a1420 7px
+    );
+
+    border: 3px solid #476779;
+
+    box-shadow:
+        5px 6px 0 #203a4a,
+        10px 12px 0 #142633,
+        15px 18px 0 #0d1b27,
+        20px 24px 0 #101e2b,
+        25px 31px 32px rgba(0, 0, 0, .6),
+        -5px -4px 16px rgba(91, 225, 235, .22);
+
+    animation: vpLensJourney 8s ease-in-out infinite;
+
+    will-change: transform;
+}
+
+@keyframes vpLensJourney {
+    0% {
+        transform:
+            translate3d(0, 0, 0)
+            rotateX(12deg)
+            rotateY(-18deg)
+            rotateZ(-8deg);
+    }
+
+    25% {
+        transform:
+            translate3d(22px, -20px, 16px)
+            rotateX(5deg)
+            rotateY(12deg)
+            rotateZ(1deg);
+    }
+
+    50% {
+        transform:
+            translate3d(0, 14px, 5px)
+            rotateX(-12deg)
+            rotateY(0deg)
+            rotateZ(8deg);
+    }
+
+    75% {
+        transform:
+            translate3d(-22px, -9px, 12px)
+            rotateX(6deg)
+            rotateY(-22deg)
+            rotateZ(-3deg);
+    }
+
+    100% {
+        transform:
+            translate3d(0, 0, 0)
+            rotateX(12deg)
+            rotateY(-18deg)
+            rotateZ(-8deg);
+    }
+}
+
+@keyframes vpHalo {
+    0%, 100% {
+        opacity: .65;
+        transform: scale(.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* =========================================
+   METAL AND OPTICAL GLASS
+========================================= */
+
+.vp-metal-rim {
+    position: absolute;
+    inset: 7%;
+
+    padding: 9%;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #132332,
+        #668c9f,
+        #243947,
+        #0b1723,
+        #436176,
+        #172834,
+        #132332
+    );
+
+    box-shadow:
+        inset 0 0 12px #020912,
+        0 0 0 3px #09131c;
+}
+
+.vp-lens-assembly {
+    width: 100%;
+    height: 100%;
+
+    padding: 10%;
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle,
+        #10202f 0px,
+        #10202f 3px,
+        #354b60 4px,
+        #09121e 7px
+    );
+}
+
+.vp-optical-glass {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 29% 25%,
+            rgba(195, 255, 250, .95),
+            rgba(45, 229, 220, .4) 10%,
+            transparent 26%
+        ),
+        radial-gradient(
+            ellipse at 78% 68%,
+            rgba(183, 129, 255, .8),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle,
+            #020913 0%,
+            #081322 20%,
+            #254b72 24%,
+            #0a1b31 32%,
+            #237e91 42%,
+            #0c2037 53%,
+            #32587a 63%,
+            #091422 77%
+        );
+
+    border: 2px solid #3c6b83;
+
+    box-shadow:
+        inset 0 0 22px #030b15,
+        0 0 24px rgba(59, 221, 224, .32);
+}
+
+.vp-optical-core {
+    width: 35%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 28%,
+        #426887,
+        #101f35 28%,
+        #020812 62%,
+        #213153 81%,
+        #514483
+    );
+
+    box-shadow:
+        0 0 12px rgba(122, 160, 255, .4);
+}
+
+/* =========================================
+   FLOATING GLASS LABELS
+========================================= */
+
+.vp-scene-stat {
+    position: absolute;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 15px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(44, 82, 105, .86),
+        rgba(18, 36, 58, .88)
+    );
+
+    border: 1px solid rgba(155, 217, 245, .3);
+
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, .3),
+        inset 0 1px 0 rgba(255, 255, 255, .12);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.vp-stat-left {
+    top: 23%;
+    left: 5%;
+    transform: rotate(-5deg);
+}
+
+.vp-stat-right {
+    top: 55%;
+    right: 4%;
+    transform: rotate(4deg);
+}
+
+.vp-scene-stat strong {
+    display: block;
+    color: var(--vp-ice);
+    font-size: 12px;
+}
+
+.vp-scene-stat small {
+    display: block;
+    color: var(--vp-muted);
+    font-size: 10px;
+}
+
+.vp-stat-icon {
+    font-size: 28px;
+    color: var(--vp-cyan);
+}
+
+/* =========================================
+   SHOWCASE TEXT
+========================================= */
+
+.vp-showcase-copy {
+    position: relative;
+    z-index: 3;
+}
+
+.vp-scene-eyebrow {
+    color: var(--vp-cyan);
+
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.vp-showcase-copy h1 {
+    font-size: clamp(30px, 3.2vw, 58px) !important;
+    line-height: 1.08 !important;
+    font-weight: 800 !important;
+
+    letter-spacing: -.055em !important;
+
+    color: var(--vp-ice) !important;
+    margin: 13px 0 !important;
+}
+
+.vp-showcase-copy p {
+    color: var(--vp-muted);
+    font-size: clamp(14px, 1.1vw, 18px);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 480px;
+}
+
+/* =========================================
+   LOGIN / SIGNUP GLASS CARD
+========================================= */
+
+.st-key-vp_auth_card,
+.st-key-vp_profile_card {
+    position: relative;
+
+    width: 100% !important;
+    box-sizing: border-box;
+
+    padding: clamp(20px, 2.8vw, 46px) !important;
+
+    border-radius: 26px !important;
+
+    background: linear-gradient(
+        145deg,
+        rgba(37, 66, 91, .94),
+        rgba(13, 28, 48, .96)
+    ) !important;
+
+    border: 1px solid rgba(149, 211, 245, .25) !important;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 5px 0 rgba(24, 46, 67, .9),
+        0 9px 0 rgba(13, 28, 46, .8),
+        0 25px 60px rgba(0, 5, 20, .45),
+        inset 0 1px 0 rgba(255, 255, 255, .14),
+        0 0 40px rgba(52, 213, 205, .07)
+        !important;
+}
+
+.st-key-vp_auth_card::before,
+.st-key-vp_profile_card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 13%;
+
+    width: 74%;
+    height: 2px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #65efdd,
+        #a18cff,
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* Remove extra form borders */
+
+.st-key-vp_auth_card [data-testid="stForm"],
+.st-key-vp_profile_card [data-testid="stForm"] {
+    border: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.st-key-vp_auth_card input,
+.st-key-vp_profile_card input {
+    color: var(--vp-ice) !important;
+    background: #102337 !important;
+    min-height: 44px !important;
+}
+
+.st-key-vp_auth_card
+[data-testid="stTextInput"] > div > div,
+.st-key-vp_profile_card
+[data-testid="stTextInput"] > div > div {
+    background: #102337 !important;
+
+    border: 1px solid #36566d !important;
+    border-radius: 12px !important;
+}
+
+.st-key-vp_auth_card
+[data-testid="stTextInput"] > div > div:focus-within,
+.st-key-vp_profile_card
+[data-testid="stTextInput"] > div > div:focus-within {
+    border-color: var(--vp-cyan) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(101, 239, 221, .14);
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.st-key-vp_auth_card
+button[data-testid="stBaseButton-primaryFormSubmit"],
+.st-key-vp_profile_card
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: linear-gradient(
+        110deg,
+        #55d9cb,
+        #9df7e5
+    ) !important;
+
+    color: #082a2b !important;
+
+    font-weight: 700 !important;
+
+    min-height: 46px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 4px 0 #248c85,
+        0 10px 22px rgba(56, 217, 198, .2)
+        !important;
+
+    transition: transform .2s ease !important;
+}
+
+.st-key-vp_auth_card
+button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
+.vp-auth-caption,
+.vp-profile-email {
+    color: var(--vp-muted) !important;
+}
+
+.vp-auth-divider {
+    height: 1px;
+
+    background: rgba(149, 199, 231, .18);
+    margin: 16px 0;
+}
+
+.vp-avatar {
+    width: 72px;
+    height: 72px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #246c78,
+        #40356e
+    );
+
+    color: #a1fff0;
+    border: 1px solid #428c91;
+
+    box-shadow:
+        0 7px 0 #142a42,
+        0 14px 28px rgba(0, 0, 0, .3);
+
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.vp-profile-name {
+    color: var(--vp-ice);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .st-key-vp_auth_screen {
+        min-height: auto !important;
+        padding: 0 !important;
+    }
+
+    .st-key-vp_auth_screen
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 16px !important;
+    }
+
+    .st-key-vp_auth_screen
+    [data-testid="stHorizontalBlock"]
+    > [data-testid="stColumn"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+    }
+
+    .vp-showcase {
+        height: 290px;
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .vp-lens-stage {
+        top: 8%;
+        height: 58%;
+    }
+
+    .vp-moving-lens {
+        width: 105px;
+    }
+
+    .vp-scene-stat {
+        display: none;
+    }
+
+    .vp-showcase-label {
+        top: 12px;
+        left: 14px;
+        font-size: 9px;
+    }
+
+    .vp-showcase-copy h1 {
+        font-size: 25px !important;
+        margin: 6px 0 !important;
+    }
+
+    .vp-showcase-copy p {
+        font-size: 12px;
+    }
+
+    .vp-scene-eyebrow {
+        font-size: 9px;
+    }
+
+    .st-key-vp_auth_card,
+    .st-key-vp_profile_card {
+        padding: 18px !important;
+        border-radius: 18px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vp-moving-lens,
+    .vp-lens-halo {
+        animation: none !important;
+    }
+
+    .st-key-vp_auth_card button {
+        transition: none !important;
+    }
+}

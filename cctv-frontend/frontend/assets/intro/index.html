@@ -1,0 +1,3447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>VisionPulse — Beyond Vision</title>
+
+    <style>
+
+        /* =========================================
+           GLOBAL SETTINGS
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #08090b;
+            --white: #f5f5f5;
+            --accent: #b4ff39;
+            --brand-mint: #65f2d7;
+            --muted: #929292;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--background);
+            color: var(--white);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: black;
+        }
+
+        /* =========================================
+           STREAMLIT SCROLL CONTAINER
+        ========================================= */
+
+        #vpScroll {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            scrollbar-width: none;
+            outline: none;
+        }
+
+        #vpScroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .experience {
+            height: 100vh;
+            height: 100svh;
+            position: relative;
+        }
+
+        .experience.live {
+            height: 400vh;
+            height: 400svh;
+            z-index: 2;
+        }
+
+        .stage {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            background: #050505;
+        }
+
+        /* =========================================
+           CONCRETE WALL
+        ========================================= */
+
+        .wall {
+            position: absolute;
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    ellipse at 50% 35%,
+                    #66696b 0%,
+                    #3c3f42 35%,
+                    #202225 70%,
+                    #101113 100%
+                );
+
+            will-change: transform, opacity;
+        }
+
+        .wall::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    90deg,
+                    transparent 49.9%,
+                    rgba(0, 0, 0, 0.25) 50%,
+                    rgba(255, 255, 255, 0.04) 50.1%,
+                    transparent 50.2%
+                ),
+                linear-gradient(
+                    transparent 49.9%,
+                    rgba(0, 0, 0, 0.25) 50%,
+                    rgba(255, 255, 255, 0.04) 50.1%,
+                    transparent 50.2%
+                );
+
+            background-size: 38vw 48vh;
+            background-position: center;
+        }
+
+        /* Concrete texture */
+
+        .wall::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='1' filter='url(%23noise)'/%3E%3C/svg%3E");
+
+            background-size: 180px;
+            opacity: 0.23;
+            mix-blend-mode: overlay;
+        }
+
+        /* =========================================
+           CINEMATIC LIGHTING
+        ========================================= */
+
+        .lighting {
+            position: absolute;
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    transparent 25%,
+                    rgba(0, 0, 0, 0.35) 65%,
+                    rgba(0, 0, 0, 0.85) 100%
+                );
+
+            pointer-events: none;
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            padding: 35px 5%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            --accent: var(--brand-mint);
+            width: 25px;
+            height: 25px;
+
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+        }
+
+        .logo-icon::before {
+            content: "";
+
+            width: 9px;
+            height: 9px;
+
+            background: var(--accent);
+            border-radius: 50%;
+
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .nav-center {
+            font-family: monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #c7c7c7;
+        }
+
+        .skip {
+            text-decoration: none;
+            color: white;
+
+            border: 1px solid #ffffff45;
+            padding: 12px 20px;
+            border-radius: 100px;
+
+            background: transparent;
+            font-size: 12px;
+            cursor: pointer;
+
+            transition:
+                background 0.3s ease,
+                color 0.3s ease;
+
+            pointer-events: auto;
+        }
+
+        .skip:hover {
+            background: white;
+            color: black;
+        }
+
+        .skip:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        /* =========================================
+           BACKGROUND TYPOGRAPHY
+        ========================================= */
+
+        .hero-title {
+            position: absolute;
+
+            width: 100%;
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            text-align: center;
+
+            z-index: 1;
+            pointer-events: none;
+
+            will-change: transform, opacity;
+        }
+
+        .hero-title h1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 4vw;
+
+            font-size: min(10.5vw, 21svh);
+            font-weight: 900;
+
+            letter-spacing: -0.09em;
+            line-height: 0.9;
+
+            color: #ededed;
+        }
+
+        .hero-title h1 span:last-child {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #ffffffb0;
+        }
+
+        .hero-title p {
+            position: absolute;
+
+            width: 100%;
+            top: calc(50% + 24svh);
+
+            font-size: 10px;
+            letter-spacing: 6px;
+
+            color: #bebebe;
+            font-family: monospace;
+        }
+
+        /* =========================================
+           WEBGL CAMERA
+        ========================================= */
+
+        .camera {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            z-index: 5;
+            pointer-events: none;
+
+            filter: drop-shadow(
+                1.2vmin
+                2vmin
+                1.6vmin
+                rgba(0, 0, 0, 0.54)
+            );
+        }
+
+        /* =========================================
+           TECHNICAL INFORMATION
+        ========================================= */
+
+        .technical-info {
+            position: absolute;
+
+            left: 5%;
+            bottom: 8%;
+
+            z-index: 9;
+
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+
+            font-family: monospace;
+            font-size: 11px;
+
+            color: #c1c1c1;
+            letter-spacing: 1.5px;
+
+            pointer-events: none;
+        }
+
+        .technical-info span:first-child {
+            color: var(--brand-mint);
+        }
+
+        .location {
+            position: absolute;
+
+            right: 5%;
+            bottom: 8%;
+
+            z-index: 9;
+
+            text-align: right;
+
+            font-family: monospace;
+            font-size: 11px;
+
+            letter-spacing: 2px;
+            line-height: 2;
+
+            color: #c1c1c1;
+
+            pointer-events: none;
+        }
+
+        /* =========================================
+           SCROLL INDICATOR
+        ========================================= */
+
+        .scroll-indicator {
+            position: absolute;
+
+            bottom: 6%;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            z-index: 10;
+
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 17px;
+
+            font-family: monospace;
+            font-size: 10px;
+
+            letter-spacing: 4px;
+            color: #dedede;
+
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .mouse {
+            width: 23px;
+            height: 37px;
+
+            border: 1px solid #ffffff85;
+            border-radius: 18px;
+
+            position: relative;
+        }
+
+        .mouse::before {
+            content: "";
+
+            position: absolute;
+
+            top: 7px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 3px;
+            height: 7px;
+
+            border-radius: 5px;
+            background: var(--accent);
+
+            animation: mouseScroll 1.8s infinite;
+        }
+
+        @keyframes mouseScroll {
+
+            0% {
+                opacity: 0;
+                top: 5px;
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                top: 21px;
+            }
+
+        }
+
+        /* =========================================
+           LENS BLACKOUT
+        ========================================= */
+
+        .blackout {
+            position: absolute;
+            inset: 0;
+
+            background: black;
+            opacity: 0;
+
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        /* =========================================
+           VISIONPULSE TITLE REVEAL
+        ========================================= */
+
+        .transition-text {
+            position: absolute;
+
+            z-index: 16;
+            opacity: 0;
+
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .transition-text h2 {
+            font-size: clamp(28px, 5vw, 90px);
+            letter-spacing: -0.06em;
+            font-weight: 700;
+        }
+
+        .transition-text p {
+            margin-top: 16px;
+
+            color: var(--brand-mint);
+
+            font-family: monospace;
+            font-size: 11px;
+
+            letter-spacing: 5px;
+        }
+
+        /* =========================================
+           WEBGL FALLBACK
+        ========================================= */
+
+        .fallback-message {
+            display: none;
+
+            position: absolute;
+            z-index: 8;
+
+            text-align: center;
+            color: #bcbcbc;
+
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .experience.static-entry .fallback-message {
+            display: block;
+        }
+
+        .experience.static-entry .scroll-indicator {
+            display: none;
+        }
+
+        .experience.static-entry .skip {
+            background: var(--accent);
+            color: #080808;
+        }
+
+        /* =========================================
+           MOBILE RESPONSIVENESS
+        ========================================= */
+
+        @media (max-aspect-ratio: 116/100) {
+
+            .navbar {
+                padding: 25px 6%;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .skip {
+                font-size: 11px;
+                padding: 10px 15px;
+            }
+
+            .hero-title h1 {
+                flex-direction: column;
+                gap: 54vmin;
+
+                font-size: min(19vw, 13svh);
+                letter-spacing: -0.08em;
+            }
+
+            .hero-title p {
+                display: none;
+            }
+
+            .technical-info,
+            .location {
+                display: none;
+            }
+
+            .scroll-indicator {
+                bottom: 3%;
+                gap: 8px;
+            }
+
+        }
+
+        @media (max-height: 560px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .hero-title p,
+            .location,
+            .technical-info,
+            .nav-center,
+            .mouse {
+                display: none;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .experience *,
+            .experience *::before,
+            .experience *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+<style>
+    /* Champagne accents for the camera intro */
+    .logo .logo-icon {
+        --accent: #edc3a1;
+        border-color: var(--accent);
+    }
+
+    .logo .logo-icon::before,
+    .logo .logo-icon::after {
+        background-color: var(--accent);
+        box-shadow: 0 0 10px #edc3a166;
+    }
+
+    .technical-info span:first-child {
+        color: #edc3a1;
+    }
+    .transition-text p {
+    color: #edc3a1;
+}
+</style>
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         MAIN SCROLL CONTAINER
+    ========================================== -->
+
+    <div
+        id="vpScroll"
+        tabindex="0"
+        role="region"
+        aria-label="Scroll to enter VisionPulse"
+    >
+
+        <section class="experience">
+
+            <div class="stage">
+
+                <!-- CONCRETE WALL -->
+
+                <div class="wall"></div>
+
+                <div class="lighting"></div>
+
+
+                <!-- NAVIGATION -->
+
+                <nav class="navbar">
+
+                    <div class="logo">
+
+                        <div class="logo-icon"></div>
+
+                        VisionPulse
+
+                    </div>
+
+                    <div class="nav-center">
+
+                        AI POWERED MONITORING SYSTEM
+
+                    </div>
+
+                    <button class="skip" type="button">
+
+                        Skip Intro ↗
+
+                    </button>
+
+                </nav>
+
+
+                <!-- BACKGROUND TITLE -->
+
+                <div class="hero-title">
+
+                    <h1>
+
+                        <span>VISION</span>
+
+                        <span>PULSE</span>
+
+                    </h1>
+
+                    <p>SEE. ANALYZE. ACT.</p>
+
+                </div>
+
+
+                <!-- ORIGINAL WEBGL 3D CAMERA -->
+
+                <canvas
+                    class="camera"
+                    aria-hidden="true"
+                ></canvas>
+
+
+                <!-- TECHNICAL INFORMATION -->
+
+                <div class="technical-info">
+
+                    <span>● VISIONPULSE</span>
+
+                    <span>CAMERA / 01</span>
+
+                    <span>OPTICAL SENSOR</span>
+
+                </div>
+
+
+                <div class="location">
+
+                    COMPUTER VISION
+
+                    <br>
+
+                    AI INTELLIGENCE
+
+                </div>
+
+
+                <!-- SCROLL INDICATOR -->
+
+                <div class="scroll-indicator">
+
+                    <div class="mouse"></div>
+
+                    <span>SCROLL TO ENTER</span>
+
+                </div>
+
+
+                <!-- BLACK LENS TRANSITION -->
+
+                <div class="blackout"></div>
+
+
+                <!-- BRAND REVEAL -->
+
+                <div class="transition-text">
+
+                    <h2>VisionPulse.</h2>
+
+                    <p>BEYOND VISION</p>
+
+                </div>
+
+
+                <!-- FALLBACK -->
+
+                <div class="fallback-message">
+
+                    VisionPulse
+                    <br>
+                    Select Enter dashboard to continue.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =========================================
+         STREAMLIT PYTHON CONNECTION
+    ========================================== -->
+
+    <script>
+
+        const vpScroll = document.getElementById("vpScroll");
+
+        const skipButton = document.querySelector(".skip");
+
+        let ready = false;
+
+        let sent = false;
+
+        let pending = null;
+
+
+        function post(type, data = {}) {
+
+            window.parent.postMessage(
+
+                {
+                    isStreamlitMessage: true,
+                    type: "streamlit:" + type,
+                    ...data
+                },
+
+                location.origin
+
+            );
+
+        }
+
+
+        function enter(value) {
+
+            if (sent) {
+                return;
+            }
+
+            if (!ready) {
+
+                pending = value;
+
+                return;
+
+            }
+
+            sent = true;
+
+            post("setComponentValue", {
+
+                value: value,
+
+                dataType: "json"
+
+            });
+
+        }
+
+
+        window.addEventListener("message", event => {
+
+            if (
+
+                event.source !== window.parent ||
+
+                event.origin !== location.origin ||
+
+                event.data?.type !== "streamlit:render"
+
+            ) {
+
+                return;
+
+            }
+
+            ready = true;
+
+            if (pending) {
+
+                enter(pending);
+
+            }
+
+        });
+
+
+        skipButton.addEventListener("click", event => {
+
+            event.preventDefault();
+
+            enter("skipped");
+
+        });
+
+
+        window.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                enter("skipped");
+
+            }
+
+        });
+
+
+        if ("scrollRestoration" in history) {
+
+            history.scrollRestoration = "manual";
+
+        }
+
+
+        vpScroll.scrollTop = 0;
+
+
+        post("componentReady", {
+
+            apiVersion: 1
+
+        });
+
+
+        post("setFrameHeight", {
+
+            height: 620
+
+        });
+
+    </script>
+
+
+    <!-- =========================================
+         ORIGINAL WEBGL CAMERA ENGINE
+    ========================================== -->
+
+    <script>
+
+    (() => {
+
+        "use strict";
+
+
+        // =========================================
+        // VECTOR MATHEMATICS
+        // =========================================
+
+        const add = (a, b) =>
+
+            a.map((v, i) => v + b[i]);
+
+
+        const mul = (a, s) =>
+
+            a.map(v => v * s);
+
+
+        const sub = (a, b) =>
+
+            add(a, mul(b, -1));
+
+
+        const unit = a =>
+
+            mul(a, 1 / Math.hypot(...a));
+
+
+        const cross = ([x, y, z], [a, b, c]) => [
+
+            y * c - z * b,
+
+            z * a - x * c,
+
+            x * b - y * a
+
+        ];
+
+
+        const mix = (a, b, t) =>
+
+            add(
+
+                mul(a, 1 - t),
+
+                mul(b, t)
+
+            );
+
+
+        const smooth = t => {
+
+            t = Math.min(1, Math.max(0, t));
+
+            return t * t * (3 - 2 * t);
+
+        };
+
+
+        const up = [0, 0, 1];
+
+        const X = [1, 0, 0];
+
+        const Y = [0, 1, 0];
+
+        const origin = [0, 0, 0];
+
+        const tau = 2 * Math.PI;
+
+
+        // =========================================
+        // BUILD THE 3D CAMERA MODEL
+        // =========================================
+
+        function build() {
+
+            const data = [];
+
+            const indices = [];
+
+            let O = origin;
+
+            let U = X;
+
+            let V = Y;
+
+            let W = up;
+
+
+            const basis = (p, x, y, z) => {
+
+                O = p;
+
+                U = x;
+
+                V = y;
+
+                W = z;
+
+            };
+
+
+            const rotate = ([x, y, z]) =>
+
+                add(
+
+                    add(
+
+                        mul(U, x),
+
+                        mul(V, y)
+
+                    ),
+
+                    mul(W, z)
+
+                );
+
+
+            // Create individual vertices
+
+            function vertex(p, n, m) {
+
+                const i = data.length / 7;
+
+                data.push(
+
+                    ...add(O, rotate(p)),
+
+                    ...rotate(n),
+
+                    m
+
+                );
+
+                return i;
+
+            }
+
+
+            // Create triangles
+
+            function quad(a, b, c, d) {
+
+                indices.push(
+
+                    a, b, c,
+
+                    a, c, d
+
+                );
+
+            }
+
+
+            // Create cylindrical geometry
+
+            function spin(p, rings, m, count = 96) {
+
+                for (let j = 0; j < rings.length; j++) {
+
+                    const [r, z, nr, nz] = rings[j];
+
+                    for (let i = 0; i <= count; i++) {
+
+                        const a = tau * i / count;
+
+                        const c = Math.cos(a);
+
+                        const s = Math.sin(a);
+
+                        const k = vertex(
+
+                            add(p, [
+
+                                r * c,
+
+                                r * s,
+
+                                z
+
+                            ]),
+
+                            [
+
+                                nr * c,
+
+                                nr * s,
+
+                                nz
+
+                            ],
+
+                            m
+
+                        );
+
+                        if (i && j) {
+
+                            quad(
+
+                                k - count - 2,
+
+                                k - count - 1,
+
+                                k,
+
+                                k - 1
+
+                            );
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+
+            // Create circular surfaces
+
+            function disk(p, r, h, m, N = 96) {
+
+                const b = Math.min(
+
+                    0.003,
+
+                    r * 0.06,
+
+                    h * 0.35
+
+                );
+
+                spin(
+
+                    p,
+
+                    [
+
+                        [0, 0, 0, -1],
+
+                        [r, 0, 0, -1],
+
+                        [r, 0, 1, 0],
+
+                        [r, h - b, 1, 0],
+
+                        [r - b, h, 0, 1],
+
+                        [0, h, 0, 1]
+
+                    ],
+
+                    m,
+
+                    N
+
+                );
+
+            }
+
+
+            // =====================================
+            // WALL MOUNT PLATE
+            // =====================================
+
+            disk(
+
+                [0, -2.10, -3.54],
+
+                1.06,
+
+                0.14,
+
+                1
+
+            );
+
+
+            spin(
+
+                [0, -2.10, -3.40],
+
+                [
+
+                    [1.05, 0, 1, 0],
+
+                    [1.02, 0.058, 0.7, 0.7],
+
+                    [0.96, 0.08, 0, 1],
+
+                    [0.8, 0.08, 0, 1],
+
+                    [0.75, 0.092, 0.75, 0.6],
+
+                    [0.62, 0.21, 0.6, 0.8],
+
+                    [0.46, 0.25, 0.1, 1],
+
+                    [0, 0.25, 0, 1]
+
+                ],
+
+                1
+
+            );
+
+
+            // =====================================
+            // MOUNTING SCREWS
+            // =====================================
+
+            for (let i = 0; i < 6; i++) {
+
+                const x = 0.91 * Math.cos(tau * i / 6);
+
+                const y = -2.1 + 0.91 * Math.sin(tau * i / 6);
+
+                disk(
+
+                    [x, y, -3.32],
+
+                    0.062,
+
+                    0.015,
+
+                    2,
+
+                    32
+
+                );
+
+                disk(
+
+                    [x, y, -3.305],
+
+                    0.045,
+
+                    0.012,
+
+                    3,
+
+                    24
+
+                );
+
+                disk(
+
+                    [x, y, -3.293],
+
+                    0.021,
+
+                    0.003,
+
+                    2,
+
+                    6
+
+                );
+
+            }
+
+
+            // =====================================
+            // CAMERA SUPPORT ARM
+            // =====================================
+
+            function arm(a, b, r, s, m) {
+
+                const z = unit(sub(b, a));
+
+                const y = cross(z, X);
+
+                const length = Math.hypot(...sub(b, a));
+
+                basis(a, X, y, z);
+
+                spin(
+
+                    origin,
+
+                    [
+
+                        [0, 0, 0, -1],
+
+                        [r, 0, 1, 0],
+
+                        [s, length, 1, 0],
+
+                        [s, length, 0, 1],
+
+                        [0, length, 0, 1]
+
+                    ],
+
+                    m,
+
+                    64
+
+                );
+
+            }
+
+
+            arm(
+
+                [0, -2.1, -3.24],
+
+                [0, -1.56, -1.68],
+
+                0.406,
+
+                0.275,
+
+                1
+
+            );
+
+
+            arm(
+
+                [0, -1.68, -1.68],
+
+                [0, -1.28, -1.68],
+
+                0.285,
+
+                0.264,
+
+                1
+
+            );
+
+
+            arm(
+
+                [0, -1.36, -1.68],
+
+                [0, -1.25, -1.68],
+
+                0.255,
+
+                0.26,
+
+                3
+
+            );
+
+
+            arm(
+
+                [0, -1.28, -1.68],
+
+                [0, -0.75, -1.68],
+
+                0.26,
+
+                0.45,
+
+                1
+
+            );
+
+
+            basis(origin, X, Y, up);
+
+
+            // =====================================
+            // MAIN CAMERA BODY
+            // =====================================
+
+            spin(
+
+                origin,
+
+                [
+
+                    [0, -2.82, 0, -1],
+
+                    [0.77, -2.82, 0, -1],
+
+                    [0.94, -2.72, 0.71, -0.71],
+
+                    [0.991, -2.59, 1, 0],
+
+                    [0.99, -0.21, 1, 0],
+
+                    [0.98, -0.20, 0, 1],
+
+                    [0, -0.2, 0, 1]
+
+                ],
+
+                10,
+
+                144
+
+            );
+
+
+            // Front camera housing
+
+            disk(
+
+                [0, 0, -0.26],
+
+                1,
+
+                0.215,
+
+                11,
+
+                144
+
+            );
+
+
+            disk(
+
+                [0, 0, -0.05],
+
+                0.963,
+
+                0.052,
+
+                12,
+
+                144
+
+            );
+
+
+            disk(
+
+                [0, 0, 0],
+
+                0.85,
+
+                0.017,
+
+                13,
+
+                144
+
+            );
+
+
+            // =====================================
+            // CCTV SUN SHIELD
+            // =====================================
+
+            for (let i = 0; i <= 120; i++) {
+
+                const a =
+
+                    -0.06 +
+
+                    (Math.PI + 0.12) * i / 120;
+
+
+                const c = Math.cos(a);
+
+                const s = Math.sin(a);
+
+
+                const v = (r, z, k, j, m) =>
+
+                    vertex(
+
+                        [
+
+                            r * c,
+
+                            r * s,
+
+                            z
+
+                        ],
+
+                        [
+
+                            c * k,
+
+                            s * k,
+
+                            j
+
+                        ],
+
+                        m
+
+                    );
+
+
+                const edge = 0.38 + 0.26 * s;
+
+
+                const l = [
+
+                    v(1.035, -2.68, -1, 0, 14),
+
+                    v(1.035, edge, -1, 0, 14),
+
+                    v(1.035, edge, 0, 1, 10),
+
+                    v(1.102, edge, 0, 1, 10),
+
+                    v(1.102, edge, 1, 0, 10),
+
+                    v(1.102, -2.61, 1, 0, 10),
+
+                    v(1.102, -2.61, 0, -1, 10),
+
+                    v(1.035, -2.68, 0, -1, 10)
+
+                ];
+
+
+                if (i) {
+
+                    for (let j = 0; j < 8; j += 2) {
+
+                        quad(
+
+                            l[j] - 8,
+
+                            l[j + 1] - 8,
+
+                            l[j + 1],
+
+                            l[j]
+
+                        );
+
+                    }
+
+                }
+
+            }
+
+
+            // =====================================
+            // INFRARED LED LIGHTS
+            // =====================================
+
+            for (let i = 0; i < 22; i++) {
+
+                const a =
+
+                    (-0.25 + i * 2 / 21) * Math.PI;
+
+                const x = 0.729 * Math.cos(a);
+
+                const y = 0.729 * Math.sin(a);
+
+
+                disk(
+
+                    [x, y, 0.016],
+
+                    0.081,
+
+                    0.016,
+
+                    11,
+
+                    36
+
+                );
+
+
+                disk(
+
+                    [x, y, 0.032],
+
+                    0.065,
+
+                    0.019,
+
+                    15,
+
+                    36
+
+                );
+
+            }
+
+
+            // =====================================
+            // OPTICAL LENS RINGS
+            // =====================================
+
+            const rings = [
+
+                0.577,
+
+                0.55,
+
+                0.52,
+
+                0.479,
+
+                0.455,
+
+                0.42,
+
+                0.405
+
+            ];
+
+
+            const materials = [
+
+                11,
+
+                12,
+
+                11,
+
+                13,
+
+                12,
+
+                11,
+
+                16
+
+            ];
+
+
+            for (const [i, r] of rings.entries()) {
+
+                disk(
+
+                    [0, 0, 0.017 + i * 0.012],
+
+                    r,
+
+                    0.014,
+
+                    materials[i],
+
+                    192
+
+                );
+
+            }
+
+
+            return {
+
+                data: new Float32Array(data),
+
+                indices: new Uint32Array(indices)
+
+            };
+
+        }
+
+
+        // =========================================
+        // CAMERA ROTATION AND ZOOM
+        // =========================================
+
+        function pose(t, aspect) {
+
+            // Camera starts tilted
+
+            const tilt = 1 - smooth(t / 0.28);
+
+            const yaw = -0.685 * tilt;
+
+            const pitch = 0.146 * tilt;
+
+
+            // Horizontal rotation
+
+            const R = [
+
+                Math.cos(yaw),
+
+                0,
+
+                -Math.sin(yaw)
+
+            ];
+
+
+            // Vertical rotation
+
+            const T = [
+
+                Math.sin(yaw) * Math.sin(pitch),
+
+                Math.cos(pitch),
+
+                Math.cos(yaw) * Math.sin(pitch)
+
+            ];
+
+
+            const A = cross(R, T);
+
+
+            // Hinge position
+
+            const pivot = [
+
+                0,
+
+                -1.26,
+
+                -1.68
+
+            ];
+
+
+            // Exact center of the optical lens
+
+            const lens = add(
+
+                pivot,
+
+                add(
+
+                    mul(T, 1.26),
+
+                    mul(A, 1.783)
+
+                )
+
+            );
+
+
+            // Move the viewpoint toward the lens
+
+            const focus = 1 - smooth(t / 0.28);
+
+
+            const start = [
+
+                -0.14,
+
+                -1.04,
+
+                0
+
+            ];
+
+
+            const target = mix(
+
+                lens,
+
+                start,
+
+                focus
+
+            );
+
+
+            // Progressive cinematic zoom
+
+            const z = Math.min(
+
+                1,
+
+                Math.max(
+
+                    0,
+
+                    (t - 0.19) / 0.67
+
+                )
+
+            );
+
+
+            const span = aspect < 1.16
+
+                ? 4.25 / Math.min(1, aspect)
+
+                : Math.max(4.85, 7.95 / aspect);
+
+
+            const D =
+
+                span *
+
+                5.4 *
+
+                Math.exp(
+
+                    -6.1 * z * z -
+
+                    0.09 * smooth(t / 0.28)
+
+                );
+
+
+            return {
+
+                R,
+
+                T,
+
+                A,
+
+                eye: add(target, [0, 0, D]),
+
+                scale: [
+
+                    aspect / 5.4,
+
+                    1 / 5.4
+
+                ]
+
+            };
+
+        }
+
+
+        // =========================================
+        // WEBGL VERTEX SHADER
+        // =========================================
+
+        const vs = `#version 300 es
+
+        precision highp float;
+
+        layout(location = 0) in vec3 pos;
+
+        layout(location = 1) in vec3 normal;
+
+        layout(location = 2) in float kind;
+
+        uniform vec3 R;
+
+        uniform vec3 T;
+
+        uniform vec3 A;
+
+        uniform vec3 eye;
+
+        uniform vec2 scale;
+
+        out vec3 P;
+
+        out vec3 N;
+
+        out vec3 Q;
+
+        flat out int M;
+
+
+        void main() {
+
+            M = int(kind);
+
+            Q = pos;
+
+
+            vec3 hinge = vec3(
+
+                0.0,
+
+                -1.26,
+
+                -1.68
+
+            );
+
+
+            mat3 rot = mat3(R, T, A);
+
+
+            P = M >= 10
+
+                ? hinge + rot * (pos - hinge)
+
+                : pos;
+
+
+            N = M >= 10
+
+                ? rot * normal
+
+                : normal;
+
+
+            if (M < 10) {
+
+                P.x += max(
+
+                    0.0,
+
+                    -P.z - 1.68
+
+                ) * 0.72;
+
+                N.z += N.x * 0.72;
+
+            }
+
+
+            vec3 v = P - eye;
+
+            float d = -v.z;
+
+
+            gl_Position = vec4(
+
+                v.xy / scale,
+
+                d * 1.00001 -
+
+                clamp(
+
+                    eye.z * 0.16,
+
+                    0.002,
+
+                    0.95
+
+                ),
+
+                d
+
+            );
+
+        }
+
+        `;
+
+
+        // =========================================
+        // WEBGL FRAGMENT SHADER
+        // =========================================
+
+        const fs = `#version 300 es
+
+        precision highp float;
+
+        in vec3 P;
+
+        in vec3 N;
+
+        in vec3 Q;
+
+        flat in int M;
+
+        uniform vec3 R;
+
+        uniform vec3 T;
+
+        uniform vec3 A;
+
+        uniform vec3 eye;
+
+        out vec4 color;
+
+
+        float g(float x) {
+
+            return exp(-x * x);
+
+        }
+
+
+        float ring(float h, float r, float w) {
+
+            return g((h - r) / w);
+
+        }
+
+
+        float spot(vec2 p) {
+
+            return exp(-dot(p, p));
+
+        }
+
+
+        vec3 paint() {
+
+            vec3 v = normalize(eye - P);
+
+            vec3 n = normalize(N);
+
+            vec3 re = reflect(-v, n);
+
+
+            float spec = pow(
+
+                max(
+
+                    0.0,
+
+                    dot(
+
+                        re,
+
+                        normalize(vec3(-0.7, 1.0, 0.85))
+
+                    )
+
+                ),
+
+                22.0
+
+            );
+
+
+            float fill = max(
+
+                0.0,
+
+                dot(
+
+                    n,
+
+                    normalize(vec3(0.5, 0.86, 0.26))
+
+                )
+
+            );
+
+
+            float a = dot(
+
+                n,
+
+                normalize(vec3(-0.55, 0.81, 0.43))
+
+            );
+
+
+            float rim = pow(
+
+                max(
+
+                    0.0,
+
+                    1.0 - abs(dot(v, n))
+
+                ),
+
+                3.0
+
+            );
+
+
+            // =====================================
+            // BLUE REFLECTIVE OPTICAL LENS
+            // =====================================
+
+            if (M == 16) {
+
+                vec2 q = Q.xy / 0.405;
+
+                float h = length(q);
+
+
+                vec2 f = vec2(
+
+                    dot(v, R),
+
+                    dot(v, T)
+
+                );
+
+
+                vec3 c = vec3(
+
+                    0.007,
+
+                    0.012,
+
+                    0.021
+
+                );
+
+
+                c += vec3(
+
+                    0.055,
+
+                    0.10,
+
+                    0.14
+
+                ) * ring(h, 0.66, 0.23);
+
+
+                c += vec3(
+
+                    0.042,
+
+                    0.083,
+
+                    0.17
+
+                ) * ring(h, 0.76, 0.05);
+
+
+                c += vec3(
+
+                    0.24,
+
+                    0.37,
+
+                    0.49
+
+                ) * (
+
+                    ring(h, 0.94, 0.009) +
+
+                    0.54 * ring(h, 0.73, 0.018) +
+
+                    0.6 * ring(h, 0.50, 0.012)
+
+                );
+
+
+                c += vec3(
+
+                    0.145,
+
+                    0.177,
+
+                    0.3
+
+                ) *
+
+                ring(h, 0.55, 0.065) *
+
+                smoothstep(0.0, 0.35, -q.y);
+
+
+                vec2 b =
+
+                    q +
+
+                    vec2(0.31, -0.44) +
+
+                    0.15 * f;
+
+
+                c += vec3(
+
+                    0.55,
+
+                    0.79,
+
+                    0.95
+
+                ) * spot(
+
+                    vec2(
+
+                        b.x * 3.9,
+
+                        (b.y - 0.53 * b.x) * 13.0
+
+                    )
+
+                );
+
+
+                c += vec3(
+
+                    0.23,
+
+                    0.37,
+
+                    0.53
+
+                ) * spot(
+
+                    (
+
+                        q -
+
+                        vec2(0.44, -0.31) +
+
+                        0.14 * f
+
+                    ) * 7.0
+
+                );
+
+
+                c += vec3(
+
+                    0.8,
+
+                    0.93,
+
+                    1.0
+
+                ) * spot(
+
+                    (
+
+                        q -
+
+                        vec2(-0.47, 0.14)
+
+                    ) * 36.0
+
+                );
+
+
+                return mix(
+
+                    vec3(0.001),
+
+                    c,
+
+                    smoothstep(0.32, 0.47, h)
+
+                );
+
+            }
+
+
+            // =====================================
+            // INFRARED LED REFLECTIONS
+            // =====================================
+
+            if (M == 15) {
+
+                float angle = atan(Q.y, Q.x);
+
+                angle += angle < -0.80
+
+                    ? 6.2831853
+
+                    : 0.0;
+
+
+                float l =
+
+                    round(
+
+                        (angle + 0.78539816) *
+
+                        10.5 /
+
+                        3.14159265
+
+                    ) *
+
+                    3.14159265 /
+
+                    10.5 -
+
+                    0.78539816;
+
+
+                vec2 q = (
+
+                    Q.xy -
+
+                    0.729 *
+
+                    vec2(cos(l), sin(l))
+
+                ) / 0.065;
+
+
+                float h = length(q);
+
+
+                return vec3(
+
+                    0.66,
+
+                    0.8,
+
+                    0.91
+
+                ) * (
+
+                    0.4 +
+
+                    0.48 * ring(h, 0.84, 0.085) +
+
+                    0.3 * ring(h, 0.56, 0.12) +
+
+                    0.69 * g(h * 2.5)
+
+                ) +
+
+                vec3(0.72) *
+
+                spot(
+
+                    (q - vec2(-0.3, 0.26)) * 5.0
+
+                );
+
+            }
+
+
+            // =====================================
+            // CAMERA MATERIALS
+            // =====================================
+
+            vec3 c = vec3(
+
+                0.925,
+
+                0.931,
+
+                0.947
+
+            );
+
+
+            if (M == 11 || M == 2) {
+
+                c = vec3(0.076, 0.079, 0.086);
+
+            }
+
+
+            if (M == 12 || M == 3) {
+
+                c = vec3(0.235, 0.245, 0.265);
+
+            }
+
+
+            if (M == 13) {
+
+                c = vec3(0.17, 0.2, 0.24);
+
+            }
+
+
+            if (M == 14) {
+
+                c = vec3(0.43, 0.435, 0.46);
+
+            }
+
+
+            vec3 outC =
+
+                c * (
+
+                    0.66 +
+
+                    0.22 * a +
+
+                    0.26 * fill
+
+                ) +
+
+                0.105 * rim +
+
+                spec * 0.21;
+
+
+            if (M == 10) {
+
+                outC *=
+
+                    0.91 +
+
+                    0.09 * smoothstep(
+
+                        -0.65,
+
+                        -0.07,
+
+                        Q.y
+
+                    );
+
+            }
+
+
+            if (M == 1) {
+
+                outC *=
+
+                    0.94 -
+
+                    0.18 * spot(
+
+                        (
+
+                            P.xy -
+
+                            vec2(0.0, -1.54)
+
+                        ) * 1.8
+
+                    );
+
+            }
+
+
+            if (M == 13 || M == 11) {
+
+                outC +=
+
+                    vec3(0.03, 0.047, 0.055) *
+
+                    smoothstep(0.1, 0.74, Q.y);
+
+            }
+
+
+            return outC;
+
+        }
+
+
+        void main() {
+
+            color = vec4(paint(), 1.0);
+
+        }
+
+        `;
+
+
+        // =========================================
+        // DOM ELEMENTS
+        // =========================================
+
+        const section = document.querySelector(
+            ".experience"
+        );
+
+        const stage = section.querySelector(
+            ".stage"
+        );
+
+        const canvas = section.querySelector(
+            "canvas"
+        );
+
+        const title = section.querySelector(
+            ".hero-title"
+        );
+
+        const wall = section.querySelector(
+            ".wall"
+        );
+
+        const labels = section.querySelectorAll(
+            ".navbar, .technical-info, .location, .scroll-indicator"
+        );
+
+        const blackout = section.querySelector(
+            ".blackout"
+        );
+
+        const brand = section.querySelector(
+            ".transition-text"
+        );
+
+        const reduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+
+        // =========================================
+        // WEBGL VARIABLES
+        // =========================================
+
+        let gl;
+
+        let program;
+
+        let locations = {};
+
+        let frameId = 0;
+
+        let position = 0;
+
+        let last = 0;
+
+        let goal = 0;
+
+        let ratio = 1;
+
+        let count = 0;
+
+
+        // =========================================
+        // COMPILE SHADERS
+        // =========================================
+
+        function shader(type, source) {
+
+            const obj = gl.createShader(type);
+
+            gl.shaderSource(obj, source);
+
+            gl.compileShader(obj);
+
+
+            if (!gl.getShaderParameter(
+
+                obj,
+
+                gl.COMPILE_STATUS
+
+            )) {
+
+                throw new Error(
+
+                    gl.getShaderInfoLog(obj)
+
+                );
+
+            }
+
+
+            gl.attachShader(program, obj);
+
+            gl.deleteShader(obj);
+
+        }
+
+
+        // =========================================
+        // INITIALIZE WEBGL
+        // =========================================
+
+        function init() {
+
+            gl = canvas.getContext("webgl2", {
+
+                alpha: true,
+
+                antialias: true,
+
+                powerPreference: "high-performance"
+
+            });
+
+
+            if (!gl) {
+
+                throw new Error(
+
+                    "WebGL 2 is unavailable"
+
+                );
+
+            }
+
+
+            program = gl.createProgram();
+
+
+            shader(
+
+                gl.VERTEX_SHADER,
+
+                vs
+
+            );
+
+
+            shader(
+
+                gl.FRAGMENT_SHADER,
+
+                fs
+
+            );
+
+
+            gl.linkProgram(program);
+
+
+            if (!gl.getProgramParameter(
+
+                program,
+
+                gl.LINK_STATUS
+
+            )) {
+
+                throw new Error(
+
+                    gl.getProgramInfoLog(program)
+
+                );
+
+            }
+
+
+            gl.useProgram(program);
+
+
+            // Build camera geometry
+
+            const mesh = build();
+
+
+            // Upload geometry to GPU
+
+            const buffers = [
+
+                [
+
+                    gl.ARRAY_BUFFER,
+
+                    mesh.data
+
+                ],
+
+                [
+
+                    gl.ELEMENT_ARRAY_BUFFER,
+
+                    mesh.indices
+
+                ]
+
+            ];
+
+
+            for (const [type, arr] of buffers) {
+
+                const buffer = gl.createBuffer();
+
+                gl.bindBuffer(type, buffer);
+
+                gl.bufferData(
+
+                    type,
+
+                    arr,
+
+                    gl.STATIC_DRAW
+
+                );
+
+            }
+
+
+            // Vertex attributes
+
+            for (let i = 0; i < 3; i++) {
+
+                gl.enableVertexAttribArray(i);
+
+                gl.vertexAttribPointer(
+
+                    i,
+
+                    i === 2 ? 1 : 3,
+
+                    gl.FLOAT,
+
+                    false,
+
+                    28,
+
+                    i * 12
+
+                );
+
+            }
+
+
+            // Shader uniforms
+
+            const uniformNames = [
+
+                "eye",
+
+                "scale",
+
+                "R",
+
+                "T",
+
+                "A"
+
+            ];
+
+
+            for (const key of uniformNames) {
+
+                locations[key] = gl.getUniformLocation(
+
+                    program,
+
+                    key
+
+                );
+
+            }
+
+
+            gl.enable(gl.DEPTH_TEST);
+
+            gl.clearColor(0, 0, 0, 0);
+
+
+            return mesh.indices.length;
+
+        }
+
+
+        // =========================================
+        // RENDER CAMERA AND ANIMATION
+        // =========================================
+
+        function draw(p) {
+
+            const uniforms = pose(p, ratio);
+
+
+            for (const [key, val] of Object.entries(uniforms)) {
+
+                if (val.length === 2) {
+
+                    gl.uniform2fv(
+
+                        locations[key],
+
+                        val
+
+                    );
+
+                } else {
+
+                    gl.uniform3fv(
+
+                        locations[key],
+
+                        val
+
+                    );
+
+                }
+
+            }
+
+
+            gl.clear(
+
+                gl.COLOR_BUFFER_BIT |
+
+                gl.DEPTH_BUFFER_BIT
+
+            );
+
+
+            gl.drawElements(
+
+                gl.TRIANGLES,
+
+                count,
+
+                gl.UNSIGNED_INT,
+
+                0
+
+            );
+
+
+            // =====================================
+            // PHASE 1 — FADE NAVIGATION
+            // =====================================
+
+            const opacity = 1 - smooth(p / 0.16);
+
+
+            labels.forEach(el => {
+
+                el.style.opacity = opacity;
+
+                el.style.visibility =
+
+                    p >= 0.16
+
+                        ? "hidden"
+
+                        : "visible";
+
+            });
+
+
+            // =====================================
+            // PHASE 2 — BACKGROUND TEXT
+            // =====================================
+
+            title.style.opacity =
+
+                1 - smooth(p / 0.23);
+
+
+            title.style.transform =
+
+                "translate(-50%, -50%) scale(" +
+
+                (1 + 0.28 * smooth(p / 0.26)) +
+
+                ")";
+
+
+            // =====================================
+            // PHASE 3 — WALL ZOOM
+            // =====================================
+
+            wall.style.transform =
+
+                "scale(" +
+
+                (1 + 0.6 * smooth(p / 0.56)) +
+
+                ")";
+
+
+            wall.style.opacity =
+
+                1 - smooth(
+
+                    (p - 0.36) / 0.24
+
+                );
+
+
+            // =====================================
+            // PHASE 4 — ENTER CAMERA LENS
+            // =====================================
+
+            blackout.style.opacity =
+
+                smooth(
+
+                    (p - 0.74) / 0.065
+
+                );
+
+
+            // =====================================
+            // PHASE 5 — VISIONPULSE REVEAL
+            // =====================================
+
+            brand.style.opacity =
+
+                smooth(
+
+                    (p - 0.802) / 0.056
+
+                ) *
+
+                (
+
+                    1 -
+
+                    smooth(
+
+                        (p - 0.89) / 0.055
+
+                    )
+
+                );
+
+
+            // =====================================
+            // PHASE 6 — DASHBOARD TRANSITION
+            // =====================================
+
+            stage.style.opacity =
+
+                1 -
+
+                smooth(
+
+                    (p - 0.943) / 0.057
+
+                );
+
+
+            // Tell Python to open the dashboard
+
+            if (
+
+                p >= 0.999 &&
+
+                goal >= 0.999
+
+            ) {
+
+                enter("finished");
+
+            }
+
+        }
+
+
+        // =========================================
+        // SMOOTH ANIMATION ENGINE
+        // =========================================
+
+        function tick(time) {
+
+            frameId = 0;
+
+            if (sent) {
+
+                return;
+
+            }
+
+
+            const dt = Math.min(
+
+                64,
+
+                Math.max(
+
+                    1,
+
+                    time - last
+
+                )
+
+            );
+
+
+            last = time;
+
+
+            // Smooth frame-independent interpolation
+
+            const step =
+
+                (goal - position) *
+
+                (
+
+                    1 -
+
+                    Math.exp(-dt / 55)
+
+                );
+
+
+            // Prevent large scroll jumps
+
+            const limit =
+
+                dt /
+
+                (
+
+                    position > 0.76
+
+                        ? 5000
+
+                        : 1600
+
+                );
+
+
+            position += Math.max(
+
+                -limit,
+
+                Math.min(
+
+                    limit,
+
+                    step
+
+                )
+
+            );
+
+
+            if (
+
+                Math.abs(position - goal) < 0.00015
+
+            ) {
+
+                position = goal;
+
+            }
+
+
+            draw(position);
+
+
+            if (goal !== position && !sent) {
+
+                frameId = requestAnimationFrame(tick);
+
+            }
+
+        }
+
+
+        // =========================================
+        // READ SCROLL PROGRESS
+        // =========================================
+
+        function read() {
+
+            if (reduced.matches) {
+
+                return 0;
+
+            }
+
+
+            const travel =
+
+                vpScroll.scrollHeight -
+
+                vpScroll.clientHeight;
+
+
+            const progress =
+
+                vpScroll.scrollTop /
+
+                Math.max(1, travel);
+
+
+            return Math.max(
+
+                0,
+
+                Math.min(
+
+                    1,
+
+                    progress
+
+                )
+
+            );
+
+        }
+
+
+        // =========================================
+        // SCROLL EVENT
+        // =========================================
+
+        function scrollScene() {
+
+            goal = read();
+
+
+            if (
+
+                goal === position ||
+
+                frameId ||
+
+                sent ||
+
+                !section.classList.contains("live")
+
+            ) {
+
+                return;
+
+            }
+
+
+            last = performance.now() - 16;
+
+
+            frameId = requestAnimationFrame(tick);
+
+        }
+
+
+        // =========================================
+        // RESPONSIVE CANVAS
+        // =========================================
+
+        function resize() {
+
+            if (!gl || sent) {
+
+                return;
+
+            }
+
+
+            section.classList.toggle(
+
+                "live",
+
+                !reduced.matches
+
+            );
+
+
+            const w = stage.clientWidth;
+
+            const h = stage.clientHeight;
+
+
+            if (!h || !w) {
+
+                return;
+
+            }
+
+
+            const dpr = Math.min(
+
+                window.devicePixelRatio || 1,
+
+                2,
+
+                Math.sqrt(
+
+                    4200000 / (w * h)
+
+                )
+
+            );
+
+
+            canvas.width = Math.round(
+
+                w * dpr
+
+            );
+
+
+            canvas.height = Math.round(
+
+                h * dpr
+
+            );
+
+
+            ratio = w / h;
+
+
+            gl.viewport(
+
+                0,
+
+                0,
+
+                canvas.width,
+
+                canvas.height
+
+            );
+
+
+            goal = read();
+
+            draw(position);
+
+            scrollScene();
+
+        }
+
+
+        // =========================================
+        // WEBGL FALLBACK
+        // =========================================
+
+        function fallback() {
+
+            cancelAnimationFrame(frameId);
+
+            frameId = 0;
+
+
+            section.classList.remove(
+
+                "live",
+
+                "rendered"
+
+            );
+
+
+            section.classList.add(
+
+                "static-entry"
+
+            );
+
+
+            canvas.style.display = "none";
+
+
+            skipButton.textContent =
+
+                "Enter dashboard ↗";
+
+
+            [
+
+                stage,
+
+                wall,
+
+                title,
+
+                blackout,
+
+                brand,
+
+                ...labels
+
+            ].forEach(el => {
+
+                el.removeAttribute("style");
+
+            });
+
+        }
+
+
+        // =========================================
+        // START THE 3D EXPERIENCE
+        // =========================================
+
+        function start() {
+
+            count = init();
+
+            canvas.style.display = "block";
+
+            section.classList.remove(
+
+                "static-entry"
+
+            );
+
+            section.classList.add(
+
+                "rendered"
+
+            );
+
+
+            resize();
+
+        }
+
+
+        // =========================================
+        // EVENT LISTENERS
+        // =========================================
+
+        try {
+
+            if (reduced.matches) {
+
+                enter("skipped");
+
+            } else {
+
+                start();
+
+            }
+
+
+            // Native scrolling inside Streamlit
+
+            vpScroll.addEventListener(
+
+                "scroll",
+
+                scrollScene,
+
+                {
+
+                    passive: true
+
+                }
+
+            );
+
+
+            // Browser resize
+
+            window.addEventListener(
+
+                "resize",
+
+                () => {
+
+                    if (
+
+                        section.classList.contains("rendered")
+
+                    ) {
+
+                        resize();
+
+                    }
+
+                }
+
+            );
+
+
+            // Browser page restoration
+
+            window.addEventListener(
+
+                "pageshow",
+
+                () => {
+
+                    if (
+
+                        section.classList.contains("rendered")
+
+                    ) {
+
+                        resize();
+
+                    }
+
+                }
+
+            );
+
+
+            // Reduced motion preferences
+
+            reduced.addEventListener(
+
+                "change",
+
+                () => {
+
+                    if (reduced.matches) {
+
+                        enter("skipped");
+
+                    }
+
+                }
+
+            );
+
+
+            // WebGL context lost
+
+            canvas.addEventListener(
+
+                "webglcontextlost",
+
+                event => {
+
+                    event.preventDefault();
+
+                    fallback();
+
+                }
+
+            );
+
+
+            // WebGL context restored
+
+            canvas.addEventListener(
+
+                "webglcontextrestored",
+
+                () => {
+
+                    try {
+
+                        start();
+
+                    } catch (error) {
+
+                        console.warn(error);
+
+                        fallback();
+
+                    }
+
+                }
+
+            );
+
+
+        } catch (error) {
+
+            console.error(
+
+                "VisionPulse WebGL initialization failed:",
+
+                error
+
+            );
+
+            fallback();
+
+        }
+
+
+    })();
+
+    </script>
+
+</body>
+
+</html>

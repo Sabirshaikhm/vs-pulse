@@ -1,0 +1,202 @@
+/* ==========================================================================
+   VisionPulse Motion System
+   Hover: 200ms | Button: 150ms | Page: 450ms | Cards: 500ms (80ms stagger)
+   ========================================================================== */
+
+@keyframes vp-page-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vp-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vp-num-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vp-active-bar-in {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes vp-status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes vp-gold-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(212, 175, 55, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+@keyframes vp-progress-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes vp-skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes vp-notif-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vp-chat-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vp-page-animate {
+  animation: vp-page-enter 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vp-card-stagger {
+  animation: vp-card-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.vp-stagger-1 { animation-delay: 0ms; }
+.vp-stagger-2 { animation-delay: 80ms; }
+.vp-stagger-3 { animation-delay: 160ms; }
+.vp-stagger-4 { animation-delay: 240ms; }
+.vp-stagger-5 { animation-delay: 320ms; }
+.vp-stagger-6 { animation-delay: 400ms; }
+
+.vp-kpi-value {
+  animation: vp-num-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vp-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  flex-shrink: 0;
+  animation: vp-status-pulse 2.2s ease-out infinite;
+}
+
+.vp-status-dot-gold {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #D4AF37;
+  flex-shrink: 0;
+  animation: vp-gold-dot-pulse 2.2s ease-out infinite;
+}
+
+.vp-notif-animate {
+  animation: vp-notif-slide 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vp-skeleton {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #151515 25%, #231F16 50%, #151515 75%);
+  background-size: 200% 100%;
+  animation: vp-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+[data-testid="stProgress"] > div > div > div > div {
+  animation: vp-progress-shimmer 1.6s linear infinite !important;
+}
+
+[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] {
+  animation: vp-active-bar-in 240ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-key-vp_job, [data-testid="stPlotlyChart"], [data-testid="stExpanderDetails"] {
+    animation: vp-card-enter 260ms ease-out both;
+  }
+  [data-testid="stMetricValue"] {
+    animation: vp-num-rise 280ms ease-out both;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-key-vp_job [role="progressbar"] > div {
+    transition: width 380ms ease;
+  }
+}
+
+@property --vp-count {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+@keyframes vp-count {
+  from { --vp-count: var(--vp-old); }
+  to { --vp-count: var(--vp-new); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vp-transition-value {
+    --vp-count: var(--vp-new);
+    counter-reset: vp-counter var(--vp-count);
+    animation: vp-count 340ms ease-out both;
+    font-variant-numeric: tabular-nums;
+  }
+  .vp-transition-value > span { display: none; }
+  .vp-transition-value::after { content: counter(vp-counter); }
+}

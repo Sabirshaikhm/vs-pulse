@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+"use strict";
+
+const key = "visionpulse.tab.session.v1";
+let seen;
+
+function send(type, fields = {}) {
+    window.parent.postMessage({isStreamlitMessage: true, type, ...fields}, location.origin);
+}
+
+window.addEventListener("message", (event) => {
+    if (event.source !== window.parent || event.origin !== location.origin ||
+            event.data?.type !== "streamlit:render") return;
+
+    const {action, nonce, token} = event.data.args;
+    if (!nonce || seen === nonce) return;
+
+    seen = nonce;
+    const result = {nonce, ok: true};
+    try {
+        if (action === "read") result.token = sessionStorage.getItem(key);
+        if (action === "write") sessionStorage.setItem(key, token);
+        if (action === "clear") {
+            sessionStorage.removeItem(key);
+            sessionStorage.removeItem("visionpulse.public.location.v1");
+        }
+    } catch {
+        result.ok = false;
+    }
+
+    send("streamlit:setComponentValue", {value: result, dataType: "json"});
+});
+
+send("streamlit:componentReady", {apiVersion: 1});
+send("streamlit:setFrameHeight", {height: 0});
+</script>

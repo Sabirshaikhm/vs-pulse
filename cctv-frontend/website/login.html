@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VisionPulse | Operator Access</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cinematic.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <style>
+
+        .operator-page {
+            min-height: 100svh;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #03040544,
+                    #030405e6
+                ),
+                url("images/hero.png")
+                center / cover no-repeat;
+
+            color: white;
+        }
+
+        .operator-wrapper {
+            min-height: calc(100svh - 100px);
+
+            display: grid;
+
+            grid-template-columns:
+                1fr minmax(370px, 470px);
+
+            align-items: center;
+
+            gap: 60px;
+
+            max-width: 1450px;
+
+            margin: auto;
+
+            padding: 35px 6% 65px;
+        }
+
+        .operator-content h1 {
+            font-size: clamp(48px, 6vw, 92px);
+
+            line-height: 1.05;
+
+            font-weight: 400;
+
+            letter-spacing: -.065em;
+
+            margin: 18px 0;
+        }
+
+        .operator-content h1 span {
+            color: #e8b68e;
+            font-weight: 700;
+        }
+
+        .operator-content p {
+            max-width: 450px;
+
+            color: #ccc;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+        }
+
+        .operator-card {
+            padding: clamp(24px, 3vw, 40px);
+
+            background: #101114c9;
+
+            backdrop-filter: blur(30px);
+
+            border: 1px solid #ffffff26;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 35px 80px #0009,
+                inset 0 1px 0 #ffffff15;
+        }
+
+        .mode-input {
+            position: absolute;
+
+            width: 1px;
+            height: 1px;
+
+            opacity: 0;
+        }
+
+        .operator-tabs {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 5px;
+
+            padding: 5px;
+
+            background: #050608cc;
+
+            border-radius: 14px;
+
+            border: 1px solid #ffffff15;
+
+            margin-bottom: 30px;
+        }
+
+        .operator-tabs label {
+            display: block;
+
+            padding: 12px;
+
+            text-align: center;
+
+            color: #aaa;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .25s ease;
+        }
+
+        #signin:checked ~ .operator-tabs label[for="signin"],
+        #signup:checked ~ .operator-tabs label[for="signup"] {
+            color: #151515;
+            background: #f4e8d9;
+        }
+
+        #signin:focus-visible ~ .operator-tabs label[for="signin"],
+        #signup:focus-visible ~ .operator-tabs label[for="signup"] {
+            outline: 2px solid #e8b68e;
+        }
+
+        /* FORM SWITCHING */
+
+        .login-panel,
+        .signup-panel {
+            display: none;
+        }
+
+        #signin:checked ~ .login-panel {
+            display: block;
+        }
+
+        #signup:checked ~ .signup-panel {
+            display: block;
+        }
+
+        .operator-panel {
+            animation: form-appear .35s ease;
+        }
+
+        @keyframes form-appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .operator-panel h2 {
+            font-size: 30px;
+
+            font-weight: 600;
+
+            letter-spacing: -.04em;
+
+            margin-bottom: 7px;
+        }
+
+        .operator-panel > p {
+            font-size: 13px;
+
+            color: #aaa;
+
+            margin-bottom: 24px;
+        }
+
+        .operator-panel form {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .operator-panel form label {
+            font-size: 13px;
+
+            font-weight: 500;
+
+            margin-bottom: 8px;
+
+            color: #e7e4e0;
+        }
+
+        .operator-panel input {
+            width: 100%;
+
+            min-height: 49px;
+
+            padding: 13px 15px;
+
+            border-radius: 12px;
+
+            border: 1px solid #ffffff22;
+
+            background: #08090bbb;
+
+            color: white;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+
+            outline: none;
+
+            transition: .25s ease;
+        }
+
+        .operator-panel input:focus {
+            border-color: #e8b68e;
+
+            box-shadow:
+                0 0 0 4px #e8b68e14;
+        }
+
+        .operator-submit {
+            width: 100%;
+
+            min-height: 50px;
+
+            padding: 13px;
+
+            margin-top: 5px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #fff4e7,
+                    #e4b38b
+                );
+
+            color: #161616;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .operator-submit:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 30px #e8b68e25;
+        }
+
+        .switch-account {
+            margin-top: 24px;
+
+            color: #aaa;
+
+            font-size: 13px;
+
+            text-align: center;
+        }
+
+        .switch-account label {
+            cursor: pointer;
+
+            color: #e8b68e;
+
+            font-weight: 700;
+        }
+
+        .switch-account label:hover {
+            text-decoration: underline;
+        }
+
+        .operator-message {
+            margin-top: 15px;
+
+            font-size: 13px;
+
+            color: #e8b68e;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+
+            right: 14px;
+            top: 15px;
+
+            color: #e8b68e;
+
+            background: none;
+            border: none;
+
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+        @media (max-width: 850px) {
+
+            .operator-wrapper {
+                grid-template-columns: 1fr;
+
+                max-width: 550px;
+
+                padding: 30px 20px;
+
+                gap: 30px;
+            }
+
+            .operator-content {
+                text-align: center;
+            }
+
+            .operator-content h1 {
+                font-size: 48px;
+            }
+
+            .operator-content p {
+                margin: auto;
+            }
+
+            .operator-card {
+                padding: 25px;
+            }
+
+            .operator-page {
+                background:
+                    linear-gradient(
+                        #050608a8,
+                        #050608ec
+                    ),
+                    url("images/hero.png")
+                    center / cover;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body class="operator-page">
+
+    <header class="cinema-header">
+
+        <a href="index.html" class="cinema-logo">
+            VISIONPULSE<span></span>
+        </a>
+
+        <nav class="cinema-nav">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="solution.html">
+                Solution
+            </a>
+
+            <a href="contact.html">
+                Contact Us
+            </a>
+
+        </nav>
+
+        <a href="index.html" class="access-button">
+            Back Home ↗
+        </a>
+
+    </header>
+
+    <main class="operator-wrapper">
+
+        <!-- LEFT CONTENT -->
+
+        <section class="operator-content">
+
+            <div class="cinema-eyebrow">
+                VISIONPULSE ACCESS
+            </div>
+
+            <h1>
+                Every detail.
+                <br>
+                <span>In focus.</span>
+            </h1>
+
+            <p>
+                Access your intelligent monitoring workspace
+                and explore the activity behind every frame.
+            </p>
+
+        </section>
+
+        <!-- RIGHT AUTHENTICATION CARD -->
+
+        <section class="operator-card">
+
+            <!-- NATIVE FORM SWITCH -->
+
+            <input
+                class="mode-input"
+                type="radio"
+                name="accountMode"
+                id="signin"
+                checked
+            >
+
+            <input
+                class="mode-input"
+                type="radio"
+                name="accountMode"
+                id="signup"
+            >
+
+            <div class="operator-tabs">
+
+                <label for="signin">
+                    Login
+                </label>
+
+                <label for="signup">
+                    Sign Up
+                </label>
+
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <div class="operator-panel login-panel">
+
+                <h2>Welcome back</h2>
+
+                <p>
+                    Login to your VisionPulse account.
+                </p>
+
+                <form id="loginForm" method="post">
+
+                    <label for="loginEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="operator-submit"
+                    >
+                        Login →
+                    </button>
+
+                    <div
+                        class="operator-message"
+                        id="loginMessage"
+                        role="status"
+                    ></div>
+
+                </form>
+
+                <div class="switch-account">
+
+                    Don't have an account?
+
+                    <label for="signup">
+                        Sign Up
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- SIGNUP FORM -->
+
+            <div class="operator-panel signup-panel">
+
+                <h2>Create account</h2>
+
+                <p>
+                    Get started with VisionPulse.
+                </p>
+
+                <form id="signupForm" method="post">
+
+                    <label for="signupName">
+                        Full name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="signupEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="signupPassword">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Minimum 8 characters"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <label for="confirmSignupPassword">
+                        Confirm password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmSignupPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="operator-submit"
+                    >
+                        Create Account →
+                    </button>
+
+                    <div
+                        class="operator-message"
+                        id="signupMessage"
+                        role="status"
+                    ></div>
+
+                </form>
+
+                <div class="switch-account">
+
+                    Already have an account?
+
+                    <label for="signin">
+                        Login
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // Open signup directly from the homepage.
+
+        function selectAccountMode() {
+
+            if (window.location.hash === "#signup") {
+
+                document.getElementById(
+                    "signup"
+                ).checked = true;
+
+            } else {
+
+                document.getElementById(
+                    "signin"
+                ).checked = true;
+
+            }
+
+        }
+
+        selectAccountMode();
+
+        window.addEventListener(
+            "hashchange",
+            selectAccountMode
+        );
+
+
+        // Password visibility
+
+        document.querySelectorAll(
+            ".show-password"
+        ).forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const input =
+                    button.parentElement.querySelector("input");
+
+                const visible =
+                    input.type === "password";
+
+                input.type = visible
+                    ? "text"
+                    : "password";
+
+                button.textContent = visible
+                    ? "Hide"
+                    : "Show";
+
+            });
+
+        });
+
+
+        // Login form
+
+        document.getElementById(
+            "loginForm"
+        ).addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            document.getElementById(
+                "loginMessage"
+            ).textContent =
+                "Authentication backend connection is pending.";
+
+        });
+
+
+        // Signup form
+
+        document.getElementById(
+            "signupForm"
+        ).addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const password =
+                document.getElementById(
+                    "signupPassword"
+                ).value;
+
+            const confirmation =
+                document.getElementById(
+                    "confirmSignupPassword"
+                ).value;
+
+            const message =
+                document.getElementById(
+                    "signupMessage"
+                );
+
+            if (password !== confirmation) {
+
+                message.textContent =
+                    "Passwords do not match.";
+
+                return;
+
+            }
+
+            message.textContent =
+                "Form validated. Account registration backend is pending.";
+
+        });
+
+    </script>
+<script src="bridge.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>VisionPulse — Beyond Vision</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="home-3d.css">
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="ambient-background"></div>
+
+    <div class="background-grid"></div>
+
+
+    <!-- THREE JS CAMERA -->
+
+    <div id="camera-container">
+
+        <canvas id="cameraCanvas"></canvas>
+
+        <div class="camera-shadow"></div>
+
+        <div class="camera-caption">
+
+            <span class="record-dot"></span>
+
+            VISIONPULSE / SENSOR 01
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a class="logo" href="index.html">
+
+            VISIONPULSE<span>.</span>
+
+        </a>
+
+        <nav>
+
+            <a href="index.html" class="active">
+                Home
+            </a>
+
+            <a href="solution.html">
+                Solution
+            </a>
+
+            <a href="contact.html">
+                Contact Us
+            </a>
+
+        </nav>
+
+        <a href="login.html" class="login-button">
+
+            Login
+
+            <span>↗</span>
+
+        </a>
+
+    </header>
+
+
+    <!-- SCROLL PROGRESS -->
+
+    <div class="scroll-progress">
+
+        <div id="scrollFill"></div>
+
+    </div>
+
+
+    <!-- SECTION COUNT -->
+
+    <div class="section-counter">
+
+        <span id="currentSection">01</span>
+
+        <div></div>
+
+        <span>05</span>
+
+    </div>
+
+
+    <main>
+
+        <!-- SECTION 01 -->
+
+        <section class="story-section left">
+
+            <div class="story-content">
+
+                <div class="eyebrow">
+
+                    <span></span>
+
+                    AI POWERED VIDEO INTELLIGENCE
+
+                </div>
+
+                <h1>
+
+                    See Beyond
+
+                    <br>
+
+                    <em>The Ordinary.</em>
+
+                </h1>
+
+                <p>
+
+                    Transform your CCTV footage into meaningful
+                    intelligence. Understand movement, recognise
+                    activity and discover what happened in every room.
+
+                </p>
+
+                <div class="actions">
+
+                    <a
+                        href="solution.html"
+                        class="primary-button"
+                    >
+
+                        Explore Solution
+
+                        <span>↗</span>
+
+                    </a>
+
+                    <a
+                        href="#monitoring"
+                        class="secondary-button"
+                    >
+
+                        Discover ↓
+
+                    </a>
+
+                </div>
+
+                <div class="feature-row">
+
+                    <div>
+
+                        <strong>Live</strong>
+
+                        <small>Monitoring</small>
+
+                    </div>
+
+                    <div>
+
+                        <strong>AI</strong>
+
+                        <small>Recognition</small>
+
+                    </div>
+
+                    <div>
+
+                        <strong>30–40m</strong>
+
+                        <small>Room summaries</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <aside class="hero-specifications">
+
+                <div class="spec">
+
+                    <small>01 / INPUT</small>
+
+                    <strong>Live CCTV</strong>
+
+                </div>
+
+                <div class="spec">
+
+                    <small>02 / PROCESSING</small>
+
+                    <strong>Computer Vision</strong>
+
+                </div>
+
+                <div class="spec">
+
+                    <small>03 / OUTPUT</small>
+
+                    <strong>AI Intelligence</strong>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- SECTION 02 -->
+
+        <section
+            class="story-section right"
+            id="monitoring"
+        >
+
+            <div class="story-content">
+
+                <div class="eyebrow">
+
+                    <span></span>
+
+                    01 / LIVE MONITORING
+
+                </div>
+
+                <h2>
+
+                    Every frame
+
+                    <br>
+
+                    <em>matters.</em>
+
+                </h2>
+
+                <p>
+
+                    Bring your camera feeds into one workspace.
+                    Monitor rooms, review movement and understand
+                    changes as they happen.
+
+                </p>
+
+                <div class="data-card">
+
+                    <div class="data-header">
+
+                        <span>Motion activity</span>
+
+                        <small>PREVIEW</small>
+
+                    </div>
+
+                    <div class="waveform" id="waveform"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 03 -->
+
+        <section class="story-section left">
+
+            <div class="story-content">
+
+                <div class="eyebrow">
+
+                    <span></span>
+
+                    02 / ACTIVITY RECOGNITION
+
+                </div>
+
+                <h2>
+
+                    Understand
+
+                    <br>
+
+                    <em>every move.</em>
+
+                </h2>
+
+                <p>
+
+                    Analyse people, objects and movement patterns.
+                    Turn visual activity into an organised timeline
+                    that makes footage easier to review.
+
+                </p>
+
+                <div class="analysis-list">
+
+                    <div>
+
+                        <span>01</span>
+
+                        People Detection
+
+                        <b>↗</b>
+
+                    </div>
+
+                    <div>
+
+                        <span>02</span>
+
+                        Object Monitoring
+
+                        <b>↗</b>
+
+                    </div>
+
+                    <div>
+
+                        <span>03</span>
+
+                        Activity Timeline
+
+                        <b>↗</b>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 04 -->
+
+        <section class="story-section right">
+
+            <div class="story-content">
+
+                <div class="eyebrow">
+
+                    <span></span>
+
+                    03 / AI SUMMARIES
+
+                </div>
+
+                <h2>
+
+                    Hours into
+
+                    <br>
+
+                    <em>insights.</em>
+
+                </h2>
+
+                <p>
+
+                    Review 30–40 minutes of room activity through
+                    concise summaries, important events and
+                    understandable observations.
+
+                </p>
+
+                <div class="summary-card">
+
+                    <div class="summary-heading">
+
+                        <span>✦</span>
+
+                        Example AI summary
+
+                    </div>
+
+                    <p>
+
+                        Three people entered the room. A meeting
+                        started at 10:15 AM and ended at 10:42 AM.
+
+                    </p>
+
+                    <div class="summary-footer">
+
+                        ROOM 01
+
+                        <span>30 MINUTES</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 05 -->
+
+        <section class="story-section left">
+
+            <div class="story-content">
+
+                <div class="eyebrow">
+
+                    <span></span>
+
+                    THE NEXT STEP
+
+                </div>
+
+                <h2>
+
+                    Ready to
+
+                    <br>
+
+                    <em>see more?</em>
+
+                </h2>
+
+                <p>
+
+                    Discover a smarter way to understand your
+                    camera footage with VisionPulse.
+
+                </p>
+
+                <div class="actions">
+
+                    <a
+                        href="login.html"
+                        class="primary-button"
+                    >
+
+                        Get Started ↗
+
+                    </a>
+
+                    <a
+                        href="contact.html"
+                        class="secondary-button"
+                    >
+
+                        Contact Us
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SCROLL HINT -->
+
+    <div class="scroll-hint" id="scrollHint">
+
+        <div class="mouse-icon">
+
+            <span></span>
+
+        </div>
+
+        SCROLL TO EXPLORE
+
+    </div>
+
+
+    <script
+        type="module"
+        src="home-3d.js"
+    ></script>
+<script src="bridge.js"></script>
+</body>
+
+</html>

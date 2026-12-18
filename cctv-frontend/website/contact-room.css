@@ -1,0 +1,1309 @@
+/* ==========================================
+   VISIONPULSE MINIATURE OFFICE
+========================================== */
+
+.contact-experience {
+
+    min-height: 92svh;
+
+    background:
+
+        radial-gradient(
+            ellipse at 27% 42%,
+            rgba(154,86,43,.13),
+            transparent 43%
+        ),
+
+        #07080a;
+}
+
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.contact-stage {
+
+    width: min(1400px, 88%);
+
+    min-height: calc(92svh - 110px);
+
+    margin: auto;
+
+    padding: 35px 0 55px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(380px, 500px);
+
+    align-items: center;
+
+    gap: clamp(40px, 6vw, 110px);
+}
+
+.office-column {
+
+    position: relative;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* ==========================================
+   MINIATURE OFFICE
+========================================== */
+
+.office-scene {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    isolation: isolate;
+}
+
+.office-scene::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 15% 8% 0;
+
+    z-index: -1;
+
+    background:
+
+        radial-gradient(
+            ellipse,
+            #db904526,
+            transparent 70%
+        );
+
+    filter: blur(40px);
+
+    pointer-events: none;
+}
+
+#officeSvg {
+
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    overflow: visible;
+
+    filter:
+
+        drop-shadow(
+            0 20px 25px rgba(0,0,0,.55)
+        );
+}
+
+
+/* ==========================================
+   RECORDING STATUS
+========================================== */
+
+.room-status {
+
+    position: absolute;
+
+    top: 5%;
+
+    left: 4%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #d8c3af;
+
+    font-family: Consolas, monospace;
+
+    font-size: 11px;
+
+    letter-spacing: .15em;
+}
+
+.record-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #eb4b43;
+
+    box-shadow: 0 0 10px #eb4b4388;
+
+    animation: recording 1.7s infinite;
+}
+
+.room-camera-name {
+
+    position: absolute;
+
+    top: 5%;
+
+    right: 4%;
+
+    color: #978879;
+
+    font-size: 11px;
+
+    font-family: Consolas, monospace;
+
+    letter-spacing: .16em;
+}
+
+
+/* ==========================================
+   OFFICE WORKING ANIMATIONS
+========================================== */
+
+.typing-arm {
+
+    transform-box: fill-box;
+
+    transform-origin: left center;
+
+    animation: office-typing .42s ease-in-out infinite;
+}
+
+.working-body {
+
+    transform-box: fill-box;
+
+    transform-origin: center bottom;
+
+    animation: working-motion 3.5s ease-in-out infinite;
+}
+
+.monitor-screen {
+
+    animation: monitor-light 4s infinite;
+}
+
+#cameraLed {
+
+    animation: recording 1.7s infinite;
+}
+
+#cameraLight {
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   RED ALERT STATE
+========================================== */
+
+.office-scene.alert-mode .beam-color {
+
+    stop-color: #ff3029;
+}
+
+.office-scene.alert-mode #lightSpot {
+
+    fill: #ff3029;
+}
+
+.office-scene.alert-mode #cameraLight {
+
+    animation: emergency-light .85s ease-in-out infinite;
+}
+
+.office-scene.alert-mode #cameraLed {
+
+    fill: #ff2018;
+}
+
+.office-scene.alert-mode .room-status {
+
+    color: #ff665b;
+}
+
+.office-scene.alert-mode::before {
+
+    background:
+
+        radial-gradient(
+            ellipse,
+            #ff30291f,
+            transparent 70%
+        );
+}
+
+
+/* ==========================================
+   CONTACT BUTTONS
+========================================== */
+
+.room-contact-buttons {
+
+    display: grid;
+
+    gap: 12px;
+
+    width: min(100%, 480px);
+
+    margin: 10px auto 0;
+}
+
+.room-contact-button {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    min-height: 78px;
+
+    padding: 14px 18px;
+
+    border-radius: 18px;
+
+    border: 1px solid #ffffff18;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            #ffffff07,
+            #ffffff02
+        );
+
+    text-decoration: none;
+
+    color: white;
+
+    transition:
+
+        background .3s ease,
+
+        border-color .3s ease,
+
+        box-shadow .3s ease,
+
+        transform .3s ease;
+}
+
+.room-contact-button:hover {
+
+    background: #ffffff08;
+
+    border-color: #e8b68e50;
+}
+
+.room-contact-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #e8b68e16,
+            #e8b68e05
+        );
+
+    border: 1px solid #e8b68e30;
+
+    border-radius: 15px;
+
+    color: #efc7a8;
+}
+
+.room-contact-icon svg {
+
+    width: 22px;
+
+    height: 22px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+.room-contact-text {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.room-contact-text small {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #bb9c82;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: .18em;
+}
+
+.room-contact-text strong {
+
+    display: block;
+
+    color: #f5f5f5;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+.room-contact-arrow {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 33px;
+
+    height: 33px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 1px solid #ffffff25;
+
+    color: #eee;
+
+    font-size: 16px;
+
+    transition: .3s ease;
+}
+
+.room-contact-button:hover .room-contact-arrow {
+
+    background: #efc7a8;
+
+    color: #111;
+}
+
+
+/* ==========================================
+   BUTTON SELECTED
+========================================== */
+
+.room-contact-button.targeted {
+
+    border-color: #e8b68e77;
+
+    background: #e8b68e0a;
+
+    box-shadow: 0 0 30px #e8b68e10;
+}
+
+.room-contact-button.targeted .room-contact-arrow {
+
+    background: #efc7a8;
+
+    color: #111;
+}
+
+.room-contact-button.pressed {
+
+    transform: scale(.97);
+
+    background: #e8b68e22;
+
+    box-shadow:
+
+        0 0 35px #e8b68e33,
+
+        inset 0 0 20px #e8b68e15;
+}
+
+.room-contact-button.pressed .room-contact-arrow {
+
+    transform: scale(.8);
+}
+
+
+/* ==========================================
+   WALKING CHARACTER
+========================================== */
+
+.walking-worker {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 40px;
+
+    height: 60px;
+
+    z-index: 100;
+
+    display: none;
+
+    pointer-events: none;
+
+    transform-origin: center bottom;
+
+    will-change: transform;
+
+    filter:
+
+        drop-shadow(
+            0 4px 6px rgba(0,0,0,.6)
+        );
+}
+
+.walking-worker svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: visible;
+}
+
+.walking-worker.active {
+
+    display: block;
+}
+
+.animation-status {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+}
+
+
+/* ==========================================
+   CONTACT FORM
+========================================== */
+
+.contact-stage .vp-message-card {
+
+    align-self: center;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #1b1c1fe8,
+            #0f1012f5
+        );
+
+    border-radius: 25px;
+
+    border: 1px solid #ffffff1c;
+
+    box-shadow:
+
+        0 35px 80px #0007,
+
+        inset 0 1px 0 #ffffff0b;
+}
+
+
+/* ==========================================
+   KEYFRAMES
+========================================== */
+
+@keyframes office-typing {
+
+    0%, 100% {
+
+        transform: rotate(-4deg);
+    }
+
+    50% {
+
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes working-motion {
+
+    0%, 100% {
+
+        transform: rotate(0deg);
+    }
+
+    50% {
+
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes monitor-light {
+
+    0%, 100% {
+
+        fill: #26343b;
+    }
+
+    50% {
+
+        fill: #395363;
+    }
+}
+
+@keyframes recording {
+
+    0%, 100% {
+
+        opacity: 1;
+    }
+
+    50% {
+
+        opacity: .35;
+    }
+}
+
+@keyframes emergency-light {
+
+    0%, 100% {
+
+        opacity: .95;
+    }
+
+    50% {
+
+        opacity: .25;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .contact-stage {
+
+        width: 90%;
+
+        gap: 35px;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(340px, 420px);
+    }
+
+    .room-contact-text strong {
+
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .contact-stage {
+
+        grid-template-columns: 1fr;
+
+        max-width: 600px;
+
+        width: 90%;
+
+        gap: 45px;
+
+        padding: 30px 0 60px;
+    }
+
+    .office-scene {
+
+        max-width: 540px;
+    }
+
+    .room-contact-buttons {
+
+        width: 100%;
+    }
+
+    .contact-stage .vp-message-card {
+
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .contact-stage {
+
+        width: 92%;
+
+        gap: 35px;
+    }
+
+    .room-contact-button {
+
+        gap: 10px;
+
+        padding: 12px;
+
+        min-height: 68px;
+    }
+
+    .room-contact-icon {
+
+        width: 40px;
+
+        height: 40px;
+
+        border-radius: 12px;
+    }
+
+    .room-contact-text strong {
+
+        font-size: 12px;
+    }
+
+    .room-contact-text small {
+
+        font-size: 8px;
+    }
+
+    .room-contact-arrow {
+
+        width: 28px;
+
+        height: 28px;
+    }
+
+    .room-status,
+    .room-camera-name {
+
+        font-size: 9px;
+    }
+
+    .walking-worker {
+
+        width: 30px;
+
+        height: 45px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .working-body,
+    .typing-arm,
+    .monitor-screen,
+    .record-dot,
+    #cameraLed,
+    #cameraLight {
+
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   VISIONPULSE CINEMATIC FOCUS SYSTEM
+========================================== */
+
+#officeSvg {
+    transform-origin: 50% 76%;
+    transition:
+        transform .65s cubic-bezier(.22, .61, .36, 1);
+}
+
+/* Cinematic room zoom */
+
+.vp-focus #officeSvg {
+    transform: scale(1.10);
+}
+
+/* Background objects */
+
+.vp-soft {
+    transition:
+        filter .55s ease,
+        opacity .55s ease;
+}
+
+.vp-focus .vp-soft {
+    filter: blur(2px) brightness(.73);
+}
+
+/* Contact form depth of field */
+
+.contact-stage .vp-message-card {
+    transition:
+        filter .55s ease,
+        opacity .55s ease;
+}
+
+.vp-focus .vp-message-card:not(:focus-within) {
+    filter: blur(1.6px);
+    opacity: .60;
+}
+
+/* ==========================================
+   CONTACT BUTTON FOCUS
+========================================== */
+
+.room-contact-button {
+    transition:
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease,
+        opacity .5s ease,
+        filter .5s ease;
+}
+
+.vp-focus .room-contact-button:not(.targeted) {
+    filter: blur(1.6px);
+    opacity: .55;
+}
+
+.vp-focus .room-contact-button.targeted {
+    opacity: 1;
+    filter: none;
+
+    border-color: rgba(239, 199, 168, .65);
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(239, 199, 168, .12),
+            rgba(239, 199, 168, .035)
+        );
+
+    box-shadow:
+        0 0 35px rgba(239, 199, 168, .12),
+        inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* ==========================================
+   WALKING STICKMAN FOCUS
+========================================== */
+
+.walking-worker {
+    z-index: 100;
+
+    transition:
+        filter .35s ease;
+
+    pointer-events: none;
+}
+
+.walking-worker svg {
+    transform-origin: 50% 100%;
+
+    transition:
+        transform .6s cubic-bezier(.22,.61,.36,1);
+}
+
+.vp-focus .walking-worker svg {
+    transform: scale(1.15);
+}
+
+.vp-focus .walking-worker {
+    filter:
+        drop-shadow(0 5px 5px rgba(0,0,0,.7))
+        drop-shadow(0 0 5px rgba(239,199,168,.25));
+}
+
+/* ==========================================
+   CCTV EMERGENCY DETECTION
+========================================== */
+
+.office-scene.alert-mode #cameraLight {
+    animation:
+        vp-emergency-flash 1.1s ease-in-out infinite;
+}
+
+.office-scene.alert-mode #cameraLed {
+    fill: #ff3029;
+
+    animation:
+        vp-camera-led .85s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 0 5px #ff3029);
+}
+
+.office-scene.alert-mode .beam-color {
+    stop-color: #ff3029;
+}
+
+.office-scene.alert-mode #lightSpot {
+    fill: #ff3029;
+}
+
+.office-scene.alert-mode .room-status {
+    color: #ff665b;
+}
+
+.office-scene.alert-mode .record-dot {
+    background: #ff3029;
+
+    box-shadow:
+        0 0 8px #ff3029,
+        0 0 18px #ff302980;
+}
+
+/* Red glow following the moving worker */
+
+.office-column:has(.alert-mode) .walking-worker {
+    filter:
+        drop-shadow(0 4px 6px rgba(0,0,0,.6))
+        drop-shadow(0 0 6px rgba(255,57,43,.7));
+}
+
+/* ==========================================
+   CAMERA LIGHTING
+========================================== */
+
+#cameraLight {
+    pointer-events: none;
+}
+
+#cameraHead {
+    pointer-events: none;
+}
+
+#lightBeam {
+    pointer-events: none;
+}
+
+#lightSpot {
+    pointer-events: none;
+}
+
+/* ==========================================
+   CINEMATIC BUTTON PRESS
+========================================== */
+
+.room-contact-button.targeted.pressed {
+    transform: scale(.99);
+
+    border-color: #efc7a8;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(239,199,168,.25),
+            rgba(239,199,168,.08)
+        );
+
+    box-shadow:
+        0 0 40px rgba(239,199,168,.25),
+        inset 0 0 25px rgba(239,199,168,.15);
+}
+
+.room-contact-button.targeted.pressed
+.room-contact-arrow {
+    transform: scale(.8);
+
+    background: #fff1df;
+
+    color: #111;
+
+    box-shadow:
+        0 0 20px rgba(239,199,168,.6);
+}
+
+/* ==========================================
+   EMERGENCY KEYFRAMES
+========================================== */
+
+@keyframes vp-emergency-flash {
+
+    0%, 100% {
+        opacity: .95;
+    }
+
+    50% {
+        opacity: .28;
+    }
+}
+
+@keyframes vp-camera-led {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .35;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .vp-focus #officeSvg {
+        transform: scale(1.06);
+    }
+
+    .vp-focus .walking-worker svg {
+        transform: scale(1.12);
+    }
+
+    .vp-focus .vp-soft {
+        filter: blur(1.4px) brightness(.75);
+    }
+
+    .vp-focus .vp-message-card:not(:focus-within) {
+        filter: blur(1px);
+        opacity: .65;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #officeSvg,
+    .walking-worker svg,
+    .vp-soft,
+    .room-contact-button,
+    .contact-stage .vp-message-card {
+        transition: none !important;
+    }
+
+    .office-scene.alert-mode #cameraLight,
+    .office-scene.alert-mode #cameraLed {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   VISIONPULSE
+   INTERACTIVE FORM FLASHLIGHT
+========================================== */
+
+/* Flashlight connecting camera to form */
+
+.vp-form-beam {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    z-index: 90;
+
+    pointer-events: none;
+
+    transform-origin: left center;
+
+    opacity: 0;
+
+    transition: opacity .35s ease;
+
+    background: linear-gradient(
+        90deg,
+        rgba(255, 235, 195, .25) 0%,
+        rgba(255, 225, 180, .14) 35%,
+        rgba(255, 221, 175, .09) 70%,
+        rgba(255, 225, 190, .16) 100%
+    );
+
+    clip-path: polygon(
+        0% 48%,
+        100% 0%,
+        100% 100%,
+        0% 52%
+    );
+
+    mix-blend-mode: screen;
+
+    will-change: transform, width, height, opacity;
+}
+
+.vp-form-beam.visible {
+    opacity: 1;
+}
+
+
+/* ==========================================
+   SOFT LIGHT ON SELECTED FIELD
+========================================== */
+
+.vp-field-spotlight {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    z-index: 91;
+
+    pointer-events: none;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 233, 194, .13) 0%,
+        rgba(255, 219, 172, .075) 38%,
+        rgba(255, 215, 165, .025) 65%,
+        transparent 78%
+    );
+
+    filter: blur(10px);
+
+    opacity: 0;
+
+    transition: opacity .4s ease;
+
+    mix-blend-mode: screen;
+
+    will-change: transform, width, height;
+}
+
+.vp-field-spotlight.visible {
+    opacity: 1;
+}
+
+
+/* ==========================================
+   FORM FIELD TRANSITIONS
+========================================== */
+
+#roomContactForm input,
+#roomContactForm textarea,
+#roomContactForm select {
+
+    transition:
+        background-color .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease,
+        color .35s ease;
+}
+
+
+/* ==========================================
+   ACTIVE ILLUMINATED FIELD
+========================================== */
+
+#roomContactForm input.vp-illuminated,
+#roomContactForm textarea.vp-illuminated,
+#roomContactForm select.vp-illuminated {
+
+    background-color: #27221e !important;
+
+    border-color: rgba(239, 199, 168, .8) !important;
+
+    color: #fff7ef !important;
+
+    caret-color: #ffdbb5;
+
+    box-shadow:
+
+        0 0 0 3px rgba(239, 199, 168, .055),
+
+        0 0 22px rgba(239, 199, 168, .10),
+
+        inset 0 0 25px rgba(239, 199, 168, .035)
+
+        !important;
+}
+
+
+/* Placeholder lighting */
+
+#roomContactForm .vp-illuminated::placeholder {
+    color: #ab9785;
+}
+
+
+/* ==========================================
+   ACTIVE FIELD LABEL
+========================================== */
+
+#roomContactForm label {
+    transition:
+        color .35s ease,
+        text-shadow .35s ease;
+}
+
+#roomContactForm label.vp-active-label {
+
+    color: #f4d3b7 !important;
+
+    text-shadow:
+        0 0 12px rgba(239, 199, 168, .18);
+
+}
+
+
+/* ==========================================
+   CCTV CAMERA TRACKING MODE
+========================================== */
+
+.office-scene.form-tracking #cameraLed {
+
+    fill: #ffdaa8;
+
+    filter:
+        drop-shadow(0 0 4px #ffdaa8);
+
+    animation:
+        vp-tracking-led 2s ease-in-out infinite;
+}
+
+
+/* Hide original room flashlight while
+   the camera is watching the form */
+
+.office-scene.form-tracking #cameraLight {
+
+    opacity: 0 !important;
+
+    animation: none !important;
+
+}
+
+#cameraLight {
+    transition: opacity .35s ease;
+}
+
+
+/* Camera tracking indicator */
+
+.office-scene.form-tracking .room-status {
+
+    color: #efc7a8;
+
+}
+
+.office-scene.form-tracking .record-dot {
+
+    background: #efc7a8;
+
+    box-shadow:
+        0 0 8px rgba(239, 199, 168, .75);
+
+}
+
+
+/* ==========================================
+   TRACKING LED ANIMATION
+========================================== */
+
+@keyframes vp-tracking-led {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .5;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE OPTIMIZATION
+========================================== */
+
+@media (max-width: 850px) {
+
+    .vp-form-beam {
+        background: linear-gradient(
+            90deg,
+            rgba(255, 235, 195, .14),
+            rgba(255, 225, 180, .055)
+        );
+    }
+
+    .vp-field-spotlight {
+        filter: blur(7px);
+    }
+
+    #roomContactForm input.vp-illuminated,
+    #roomContactForm textarea.vp-illuminated {
+
+        box-shadow:
+            0 0 15px rgba(239, 199, 168, .10),
+            inset 0 0 18px rgba(239, 199, 168,.035)
+            !important;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION SUPPORT
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vp-form-beam,
+    .vp-field-spotlight {
+        display: none;
+    }
+
+    #roomContactForm input,
+    #roomContactForm textarea,
+    #roomContactForm select {
+        transition: none;
+    }
+
+}

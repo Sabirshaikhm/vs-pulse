@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Discover VisionPulse AI-powered CCTV monitoring, activity recognition, room analytics and intelligent video summaries."
+    >
+
+    <title>Our Solution — VisionPulse</title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- EXISTING STYLESHEETS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="cinematic.css">
+
+    <link rel="stylesheet" href="inner-pages.css">
+
+
+    <!-- NEW ANIMATION STYLESHEET -->
+
+    <link rel="stylesheet" href="solution-animation.css">
+
+
+    <!-- LUCIDE ICONS -->
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+    ></script>
+
+
+    <!-- SOLUTION PAGE STYLING -->
+
+    <style>
+
+        /* ==========================================
+           BASE STYLING
+        ========================================== */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        html {
+
+            scroll-behavior: smooth;
+
+            scroll-padding-top: 90px;
+
+        }
+
+        body.vp-solution-page {
+
+            background: #111214;
+
+            color: #f7f5f2;
+
+            font-family: "DM Sans", sans-serif;
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            -webkit-font-smoothing: antialiased;
+
+        }
+
+        .vp-solution-page a {
+
+            text-decoration: none;
+
+        }
+
+        .vp-solution-page button {
+
+            font-family: inherit;
+
+        }
+
+        .vp-solution-page ::selection {
+
+            background: #edc3a1;
+
+            color: #111;
+
+        }
+
+
+        /* ==========================================
+           SCROLLBAR
+        ========================================== */
+
+        ::-webkit-scrollbar {
+
+            width: 6px;
+
+        }
+
+        ::-webkit-scrollbar-track {
+
+            background: #0a0a0a;
+
+        }
+
+        ::-webkit-scrollbar-thumb {
+
+            background: #544139;
+
+            border-radius: 20px;
+
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+
+            background: #c49774;
+
+        }
+
+
+        /* ==========================================
+           WEBSITE CONTAINER
+        ========================================== */
+
+        .vp-solution-shell {
+
+            position: relative;
+
+            width: calc(100% - 8%);
+
+            max-width: 2000px;
+
+            margin: 4vh auto;
+
+            border-radius: 30px;
+
+            border: 1px solid rgba(255,255,255,.10);
+
+            background: #09090a;
+
+            overflow: clip;
+
+            box-shadow:
+
+                0 40px 100px rgba(0,0,0,.45),
+
+                inset 0 1px 0 rgba(255,255,255,.025);
+
+        }
+
+
+        /* ==========================================
+           NAVIGATION
+        ========================================== */
+
+        .vp-solution-navbar {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            min-height: 105px;
+
+            padding: 0 4%;
+
+            display: grid;
+
+            grid-template-columns: 1fr auto 1fr;
+
+            align-items: center;
+
+            z-index: 100;
+
+        }
+
+
+        /* Logo */
+
+        .vp-solution-logo {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-self: start;
+
+            position: relative;
+
+            font-family: "Manrope", sans-serif;
+
+            color: #f9f8f6;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            letter-spacing: .22em;
+
+            white-space: nowrap;
+
+        }
+
+        .vp-logo-dot {
+
+            position: absolute;
+
+            right: -6px;
+
+            top: 0;
+
+            width: 5px;
+
+            height: 5px;
+
+            border-radius: 50%;
+
+            background: #f34a3f;
+
+            box-shadow:
+
+                0 0 7px rgba(243,74,63,.65),
+
+                0 0 18px rgba(243,74,63,.25);
+
+        }
+
+
+        /* Navigation pill */
+
+        .vp-solution-nav {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 4px;
+
+            padding: 5px;
+
+            border-radius: 100px;
+
+            border: 1px solid rgba(255,255,255,.12);
+
+            background: rgba(255,255,255,.035);
+
+            backdrop-filter: blur(25px);
+
+            -webkit-backdrop-filter: blur(25px);
+
+            box-shadow:
+
+                inset 0 1px 0 rgba(255,255,255,.035);
+
+        }
+
+        .vp-solution-nav a {
+
+            padding: 12px 25px;
+
+            border-radius: 100px;
+
+            color: #aaa7a3;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            transition: .3s ease;
+
+            white-space: nowrap;
+
+        }
+
+        .vp-solution-nav a:hover {
+
+            color: #fff;
+
+            background: rgba(255,255,255,.045);
+
+        }
+
+        .vp-solution-nav a.active {
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+
+                    145deg,
+
+                    rgba(255,255,255,.12),
+
+                    rgba(255,255,255,.045)
+
+                );
+
+            box-shadow:
+
+                inset 0 0 0 1px rgba(255,255,255,.09),
+
+                0 3px 10px rgba(0,0,0,.2);
+
+        }
+
+
+        /* Login button */
+
+        .vp-solution-login {
+
+            justify-self: end;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 22px;
+
+            min-height: 45px;
+
+            padding: 0 27px;
+
+            border-radius: 100px;
+
+            background: #fff;
+
+            color: #111;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: .35s ease;
+
+        }
+
+        .vp-solution-login svg {
+
+            width: 16px;
+
+            height: 16px;
+
+            transition: transform .35s ease;
+
+        }
+
+        .vp-solution-login:hover {
+
+            background: #efc7a8;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 30px #efc7a820;
+
+        }
+
+        .vp-solution-login:hover svg {
+
+            transform: translate(3px, -3px);
+
+        }
+
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+
+        .vp-solution-hero {
+
+            min-height: 92svh;
+
+            position: relative;
+
+            isolation: isolate;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 140px 6% 100px;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+
+                    ellipse at 50% 95%,
+
+                    rgba(133,75,40,.18),
+
+                    transparent 55%
+
+                ),
+
+                #09090a;
+
+        }
+
+
+        /* Ambient lighting */
+
+        .vp-hero-ambient {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 50%;
+
+            width: 850px;
+
+            max-width: 90%;
+
+            height: 550px;
+
+            transform: translate(-50%, -42%);
+
+            background: radial-gradient(
+
+                ellipse,
+
+                rgba(214,140,83,.055),
+
+                transparent 70%
+
+            );
+
+            pointer-events: none;
+
+            z-index: -1;
+
+            filter: blur(35px);
+
+        }
+
+
+        .vp-solution-hero-content {
+
+            position: relative;
+
+            width: 100%;
+
+            max-width: 1200px;
+
+            z-index: 2;
+
+        }
+
+
+        /* Small hero label */
+
+        .vp-solution-eyebrow {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            color: #d5aa89;
+
+            font-size: 11px;
+
+            letter-spacing: .32em;
+
+            font-weight: 500;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        /* Hero description */
+
+        .vp-solution-description {
+
+            max-width: 610px;
+
+            margin: 35px auto 0;
+
+            font-family: "DM Sans", sans-serif;
+
+            font-size: clamp(16px, 1.3vw, 21px);
+
+            font-weight: 400;
+
+            line-height: 1.75;
+
+            color: #aaa5a0;
+
+            letter-spacing: -.015em;
+
+        }
+
+
+        /* ==========================================
+           HERO BUTTONS
+        ========================================== */
+
+        .vp-solution-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 14px;
+
+            margin-top: 48px;
+
+        }
+
+        .vp-solution-primary,
+
+        .vp-solution-secondary {
+
+            min-height: 50px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 16px;
+
+            border-radius: 100px;
+
+            padding: 0 25px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition:
+
+                transform .35s ease,
+
+                background .35s ease,
+
+                box-shadow .35s ease,
+
+                border-color .35s ease;
+
+        }
+
+        .vp-solution-primary {
+
+            color: #111;
+
+            background: #fff;
+
+            border: 1px solid #fff;
+
+        }
+
+        .vp-solution-primary:hover {
+
+            transform: translateY(-4px);
+
+            background: #efc7a8;
+
+            border-color: #efc7a8;
+
+            box-shadow:
+
+                0 12px 35px rgba(239,199,168,.16);
+
+        }
+
+        .vp-solution-secondary {
+
+            color: #f5f2ee;
+
+            background: rgba(255,255,255,.015);
+
+            border: 1px solid rgba(255,255,255,.24);
+
+        }
+
+        .vp-solution-secondary:hover {
+
+            transform: translateY(-4px);
+
+            background: rgba(239,199,168,.06);
+
+            border-color: #efc7a8;
+
+        }
+
+        .vp-solution-actions svg {
+
+            width: 18px;
+
+            height: 18px;
+
+            stroke-width: 1.8;
+
+            transition: transform .35s ease;
+
+        }
+
+        .vp-solution-primary:hover svg {
+
+            transform: translateY(3px);
+
+        }
+
+        .vp-solution-secondary:hover svg {
+
+            transform: translate(3px,-3px);
+
+        }
+
+
+        /* ==========================================
+           HERO SCROLL INDICATOR
+        ========================================== */
+
+        .vp-solution-scroll {
+
+            position: absolute;
+
+            bottom: 35px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            display: flex;
+
+            align-items: center;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            color: #8c7c6f;
+
+            font-family: monospace;
+
+            font-size: 9px;
+
+            letter-spacing: .22em;
+
+            white-space: nowrap;
+
+        }
+
+        .vp-solution-mouse {
+
+            width: 20px;
+
+            height: 32px;
+
+            border: 1px solid #d2a98575;
+
+            border-radius: 20px;
+
+            display: flex;
+
+            justify-content: center;
+
+            padding-top: 6px;
+
+        }
+
+        .vp-solution-mouse span {
+
+            width: 3px;
+
+            height: 6px;
+
+            background: #edc3a1;
+
+            border-radius: 20px;
+
+            animation: vp-solution-scroll 2s infinite;
+
+        }
+
+        @keyframes vp-solution-scroll {
+
+            0% {
+
+                opacity: 0;
+
+                transform: translateY(0);
+
+            }
+
+            30% {
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                opacity: 0;
+
+                transform: translateY(12px);
+
+            }
+
+        }
+
+
+        /* ==========================================
+           BOTTOM CALL TO ACTION
+        ========================================== */
+
+        .vp-solution-cta {
+
+            position: relative;
+
+            min-height: 550px;
+
+            padding: 120px 6%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+
+                    ellipse at 50% 110%,
+
+                    rgba(184,105,53,.25),
+
+                    transparent 70%
+
+                ),
+
+                #0a0909;
+
+        }
+
+        .vp-solution-cta::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 12%;
+
+            width: 76%;
+
+            height: 1px;
+
+            background: linear-gradient(
+
+                90deg,
+
+                transparent,
+
+                rgba(255,255,255,.12),
+
+                transparent
+
+            );
+
+        }
+
+        .vp-cta-content {
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+        .vp-cta-content h2 {
+
+            color: #faf8f5;
+
+            font-family: "Manrope", sans-serif;
+
+            font-size: clamp(45px,5.5vw,100px);
+
+            line-height: 1.1;
+
+            letter-spacing: -.07em;
+
+            font-weight: 500;
+
+            margin: 20px 0;
+
+        }
+
+        .vp-cta-content h2 em {
+
+            font-style: normal;
+
+            font-weight: 700;
+
+            background: linear-gradient(
+
+                110deg,
+
+                #fff0d9,
+
+                #eab994,
+
+                #bc7a53
+
+            );
+
+            background-clip: text;
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+        }
+
+        .vp-cta-content p {
+
+            max-width: 530px;
+
+            margin: 22px auto 0;
+
+            color: #a9a19b;
+
+            font-size: 17px;
+
+            line-height: 1.75;
+
+        }
+
+        .vp-cta-content .vp-solution-actions {
+
+            margin-top: 35px;
+
+        }
+
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        .vp-solution-footer {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+
+            padding: 35px 5%;
+
+            background: #09090a;
+
+            border-top: 1px solid #ffffff0d;
+
+        }
+
+        .vp-footer-brand {
+
+            color: #e9e5e0;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            letter-spacing: .2em;
+
+            font-family: "Manrope", sans-serif;
+
+        }
+
+        .vp-footer-brand span {
+
+            color: #f24a3d;
+
+        }
+
+        .vp-footer-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 28px;
+
+        }
+
+        .vp-footer-links a {
+
+            color: #8c8782;
+
+            font-size: 13px;
+
+            transition: color .3s ease;
+
+        }
+
+        .vp-footer-links a:hover {
+
+            color: #edc3a1;
+
+        }
+
+        .vp-footer-copyright {
+
+            font-size: 12px;
+
+            color: #706d69;
+
+        }
+
+
+        /* ==========================================
+           TABLET RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 1050px) {
+
+            .vp-solution-shell {
+
+                width: calc(100% - 5%);
+
+                margin: 2.5vh auto;
+
+                border-radius: 24px;
+
+            }
+
+            .vp-solution-navbar {
+
+                min-height: 90px;
+
+                padding-inline: 4%;
+
+            }
+
+            .vp-solution-logo {
+
+                font-size: 17px;
+
+            }
+
+            .vp-solution-nav a {
+
+                padding: 11px 17px;
+
+                font-size: 12px;
+
+            }
+
+            .vp-solution-login {
+
+                padding: 0 20px;
+
+                min-height: 42px;
+
+                gap: 15px;
+
+            }
+
+            .vp-solution-hero {
+
+                min-height: 95svh;
+
+            }
+
+        }
+
+
+        /* ==========================================
+           MOBILE RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 760px) {
+
+            body.vp-solution-page {
+
+                background: #09090a;
+
+            }
+
+            .vp-solution-shell {
+
+                width: 100%;
+
+                margin: 0;
+
+                border-radius: 0;
+
+                border: none;
+
+            }
+
+            .vp-solution-navbar {
+
+                grid-template-columns: 1fr auto;
+
+                min-height: 80px;
+
+                padding: 0 6%;
+
+            }
+
+            .vp-solution-logo {
+
+                font-size: 16px;
+
+            }
+
+            .vp-solution-login {
+
+                min-height: 39px;
+
+                font-size: 12px;
+
+                padding: 0 17px;
+
+                gap: 12px;
+
+            }
+
+            .vp-solution-nav {
+
+                position: fixed;
+
+                bottom: 20px;
+
+                left: 50%;
+
+                transform: translateX(-50%);
+
+                z-index: 1000;
+
+                width: max-content;
+
+                background: rgba(18,18,18,.94);
+
+                border-color: #ffffff20;
+
+                box-shadow:
+
+                    0 12px 35px rgba(0,0,0,.45);
+
+            }
+
+            .vp-solution-nav a {
+
+                font-size: 12px;
+
+                padding: 12px 18px;
+
+            }
+
+            .vp-solution-hero {
+
+                padding: 120px 5% 140px;
+
+                min-height: 100svh;
+
+            }
+
+            .vp-solution-eyebrow {
+
+                font-size: 9px;
+
+                letter-spacing: .22em;
+
+            }
+
+            .vp-solution-description {
+
+                max-width: 400px;
+
+                font-size: 15px;
+
+                margin-top: 25px;
+
+            }
+
+            .vp-solution-actions {
+
+                margin-top: 35px;
+
+                gap: 10px;
+
+            }
+
+            .vp-solution-primary,
+
+            .vp-solution-secondary {
+
+                min-height: 46px;
+
+                padding: 0 18px;
+
+                font-size: 12px;
+
+                gap: 10px;
+
+            }
+
+            .vp-solution-actions svg {
+
+                width: 15px;
+
+                height: 15px;
+
+            }
+
+            .vp-solution-scroll {
+
+                bottom: 105px;
+
+            }
+
+            .vp-solution-cta {
+
+                min-height: 480px;
+
+                padding: 90px 6%;
+
+            }
+
+            .vp-cta-content p {
+
+                font-size: 15px;
+
+            }
+
+            .vp-solution-footer {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 40px 6% 120px;
+
+            }
+
+            .vp-footer-links {
+
+                gap: 20px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+            }
+
+        }
+
+
+        /* ==========================================
+           SMALL MOBILE DEVICES
+        ========================================== */
+
+        @media (max-width: 380px) {
+
+            .vp-solution-logo {
+
+                font-size: 14px;
+
+            }
+
+            .vp-solution-nav a {
+
+                padding: 11px 14px;
+
+            }
+
+            .vp-solution-primary,
+
+            .vp-solution-secondary {
+
+                min-height: 43px;
+
+                padding: 0 14px;
+
+            }
+
+            .vp-solution-description {
+
+                font-size: 14px;
+
+            }
+
+        }
+
+
+        /* ==========================================
+           ACCESSIBILITY
+        ========================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+
+                scroll-behavior: auto;
+
+            }
+
+            .vp-solution-mouse span {
+
+                animation: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="vp-solution-page">
+
+
+    <!-- ======================================
+         MAIN WEBSITE CONTAINER
+    ======================================= -->
+
+    <div class="vp-solution-shell">
+
+
+        <!-- ======================================
+             NAVIGATION
+        ======================================= -->
+
+        <header class="vp-solution-navbar">
+
+
+            <!-- Logo -->
+
+            <a
+                href="index.html"
+                class="vp-solution-logo"
+                aria-label="VisionPulse Home"
+            >
+
+                VISIONPULSE
+
+                <span class="vp-logo-dot"></span>
+
+            </a>
+
+
+            <!-- Main navigation -->
+
+            <nav
+                class="vp-solution-nav"
+                aria-label="Main navigation"
+            >
+
+                <a href="index.html">
+
+                    Home
+
+                </a>
+
+                <a
+                    href="solution.html"
+                    class="active"
+                    aria-current="page"
+                >
+
+                    Solution
+
+                </a>
+
+                <a href="contact.html">
+
+                    Contact Us
+
+                </a>
+
+            </nav>
+
+
+            <!-- Login -->
+
+            <a
+                href="login.html"
+                class="vp-solution-login"
+            >
+
+                Login
+
+                <i data-lucide="arrow-up-right"></i>
+
+            </a>
+
+
+        </header>
+
+
+        <!-- ======================================
+             MAIN CONTENT
+        ======================================= -->
+
+        <main>
+
+
+            <!-- ======================================
+                 SECTION 01
+                 HERO
+            ======================================= -->
+
+            <section class="vp-solution-hero">
+
+
+                <div class="vp-hero-ambient"></div>
+
+
+                <div class="vp-solution-hero-content">
+
+
+                    <!-- Small heading -->
+
+                    <div class="vp-solution-eyebrow">
+
+                        VISIONPULSE INTELLIGENCE
+
+                    </div>
+
+
+                    <!-- Animated heading -->
+
+                    <h1
+                        class="vp-glow-heading"
+                        aria-label="Every Frame. Every Insight."
+                    >
+
+                        <span
+                            class="vp-glow-line vp-first-line"
+                            aria-hidden="true"
+                        >Every Frame.</span>
+
+                        <span
+                            class="vp-glow-line vp-second-line"
+                            aria-hidden="true"
+                        >Every Insight.</span>
+
+                    </h1>
+
+
+                    <!-- Hero description -->
+
+                    <p class="vp-solution-description">
+
+                        Transform CCTV footage into intelligent
+                        activity insights, automated room summaries
+                        and actionable information.
+
+                    </p>
+
+
+                    <!-- Hero actions -->
+
+                    <div class="vp-solution-actions">
+
+
+                        <a
+                            href="#features"
+                            class="vp-solution-primary"
+                        >
+
+                            Explore Features
+
+                            <i data-lucide="arrow-down"></i>
+
+                        </a>
+
+
+                        <a
+                            href="contact.html"
+                            class="vp-solution-secondary"
+                        >
+
+                            Contact Us
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Scroll indicator -->
+
+                <a
+                    href="#features"
+                    class="vp-solution-scroll"
+                >
+
+                    <div class="vp-solution-mouse">
+
+                        <span></span>
+
+                    </div>
+
+                    SCROLL TO EXPLORE
+
+                </a>
+
+
+            </section>
+
+
+            <!-- ======================================
+                 SECTION 02
+                 ROTATING PLATFORM CAPABILITIES
+            ======================================= -->
+
+            <section
+                class="vp-orbit-section"
+                id="features"
+            >
+
+
+                <!-- Background lighting -->
+
+                <div class="vp-orbit-background"></div>
+
+
+                <!-- Main rotating stage -->
+
+                <div
+                    class="vp-orbit-stage"
+                    id="orbitStage"
+                >
+
+
+                    <!-- Orbital paths -->
+
+                    <div
+                        class="vp-orbit-path path-one"
+                        aria-hidden="true"
+                    ></div>
+
+
+                    <div
+                        class="vp-orbit-path path-two"
+                        aria-hidden="true"
+                    ></div>
+
+
+                    <div
+                        class="vp-orbit-path path-three"
+                        aria-hidden="true"
+                    ></div>
+
+
+                    <!-- ======================================
+                         STATIONARY CENTRE HEADING
+                    ======================================= -->
+
+                    <div class="vp-orbit-centre">
+
+
+                        <div class="vp-orbit-eyebrow">
+
+                            <span></span>
+
+                            PLATFORM CAPABILITIES
+
+                        </div>
+
+
+                        <h2>
+
+                            One platform.
+
+                            <br>
+
+                            <em>Complete visibility.</em>
+
+                        </h2>
+
+
+                        <p>
+
+                            Designed to simplify monitoring and
+                            help you understand what happens
+                            across your spaces.
+
+                        </p>
+
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SEVEN ROTATING FEATURE CARDS
+
+                         Generated dynamically through
+                         solution-animation.js
+
+                         01 Live CCTV Monitoring
+                         02 People Detection
+                         03 Activity Recognition
+                         04 AI Room Summaries
+                         05 Intelligent Alerts
+                         06 Room Analytics
+                         07 Ask AI
+                    ======================================= -->
+
+                    <div
+                        class="vp-orbit-cards"
+                        id="orbitCards"
+                    ></div>
+
+
+                    <!-- Background particles -->
+
+                    <div
+                        class="vp-orbit-particles"
+                        id="orbitParticles"
+                        aria-hidden="true"
+                    ></div>
+
+
+                </div>
+
+
+                <!-- ======================================
+                     ANIMATION CONTROLS
+                ======================================= -->
+
+                <div class="vp-orbit-controls">
+
+
+                    <span>
+
+                        01 — 07
+
+                    </span>
+
+
+                    <div class="vp-control-line"></div>
+
+
+                    <button
+                        id="orbitToggle"
+                        type="button"
+                        aria-label="Pause card rotation"
+                    >
+
+                        <i data-lucide="pause"></i>
+
+                    </button>
+
+
+                    <div class="vp-control-line"></div>
+
+
+                    <span>
+
+                        EXPLORE FEATURES
+
+                    </span>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ======================================
+                 SECTION 03
+                 CALL TO ACTION
+            ======================================= -->
+
+            <section class="vp-solution-cta">
+
+
+                <div class="vp-cta-content">
+
+
+                    <div class="vp-solution-eyebrow">
+
+                        EXPERIENCE VISIONPULSE
+
+                    </div>
+
+
+                    <h2>
+
+                        Ready to
+
+                        <em>see more?</em>
+
+                    </h2>
+
+
+                    <p>
+
+                        Discover a smarter way to monitor your
+                        spaces, understand activity and explore
+                        your CCTV footage.
+
+                    </p>
+
+
+                    <div class="vp-solution-actions">
+
+
+                        <a
+                            href="login.html"
+                            class="vp-solution-primary"
+                        >
+
+                            Get Started
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="contact.html"
+                            class="vp-solution-secondary"
+                        >
+
+                            Contact Us
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+        <!-- ======================================
+             FOOTER
+        ======================================= -->
+
+        <footer class="vp-solution-footer">
+
+
+            <a
+                href="index.html"
+                class="vp-footer-brand"
+            >
+
+                VISIONPULSE<span>.</span>
+
+            </a>
+
+
+            <div class="vp-footer-links">
+
+
+                <a href="index.html">
+
+                    Home
+
+                </a>
+
+
+                <a href="solution.html">
+
+                    Solution
+
+                </a>
+
+
+                <a href="contact.html">
+
+                    Contact Us
+
+                </a>
+
+
+                <a href="login.html">
+
+                    Login
+
+                </a>
+
+
+            </div>
+
+
+            <div class="vp-footer-copyright">
+
+                © 2026 VisionPulse. All rights reserved.
+
+            </div>
+
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- ======================================
+         FEATURE DETAILS POPUP
+    ======================================= -->
+
+    <dialog
+        class="vp-feature-dialog"
+        id="featureDialog"
+        aria-labelledby="dialogTitle"
+    >
+
+
+        <!-- Close button -->
+
+        <button
+            class="vp-dialog-close"
+            id="dialogClose"
+            type="button"
+            aria-label="Close feature details"
+        >
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+
+        <!-- Feature icon -->
+
+        <div
+            class="vp-dialog-icon"
+            id="dialogIcon"
+        ></div>
+
+
+        <!-- Feature category -->
+
+        <div
+            class="vp-dialog-category"
+            id="dialogCategory"
+        ></div>
+
+
+        <!-- Feature heading -->
+
+        <h3 id="dialogTitle"></h3>
+
+
+        <!-- Feature description -->
+
+        <p id="dialogDescription"></p>
+
+
+        <!-- Feature tags -->
+
+        <div
+            class="vp-dialog-tags"
+            id="dialogTags"
+        ></div>
+
+
+    </dialog>
+
+
+    <!-- ======================================
+         JAVASCRIPT
+    ======================================= -->
+
+    <script src="solution-animation.js"></script>
+
+
+    <!-- Render navigation and button icons -->
+
+    <script>
+
+        if (window.lucide) {
+
+            window.lucide.createIcons();
+
+        }
+
+    </script>
+
+<script src="bridge.js"></script>
+</body>
+
+</html>

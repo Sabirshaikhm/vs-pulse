@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>VisionPulse</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        html,
+        body {
+
+            width: 100%;
+
+            height: 100%;
+
+            overflow: hidden;
+
+            background: #090909;
+
+        }
+
+        #visionpulseWebsite {
+
+            position: absolute;
+
+            inset: 0;
+
+            display: block;
+
+            width: 100%;
+
+            height: 100%;
+
+            border: none;
+
+            background: #090909;
+
+            pointer-events: auto;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <iframe
+        id="visionpulseWebsite"
+        title="VisionPulse Website"
+        scrolling="yes"
+        allowfullscreen
+    ></iframe>
+
+    <script>
+
+        "use strict";
+
+        const website = document.getElementById(
+            "visionpulseWebsite"
+        );
+
+        const origin = window.location.origin;
+
+        const insideStreamlit =
+            window.parent !== window;
+
+        let latestRender = null;
+
+
+        /* Send messages to Streamlit */
+
+        function sendToStreamlit(type, data = {}) {
+
+            if (!insideStreamlit) return;
+
+            window.parent.postMessage(
+
+                {
+
+                    isStreamlitMessage: true,
+
+                    type,
+
+                    ...data
+
+                },
+
+                origin
+
+            );
+
+        }
+
+
+        /* Maintain fullscreen height */
+
+        function updateHeight() {
+
+            sendToStreamlit(
+
+                "streamlit:setFrameHeight",
+
+                {
+
+                    height: window.innerHeight
+
+                }
+
+            );
+
+        }
+
+
+        /* Communication between website
+           and Streamlit */
+
+        window.addEventListener("message", event => {
+
+            if (event.origin !== origin) return;
+
+            const data = event.data;
+
+            if (!data || typeof data !== "object") {
+
+                return;
+
+            }
+
+
+            /* Streamlit to website */
+
+            if (
+
+                event.source === window.parent &&
+
+                data.type === "streamlit:render"
+
+            ) {
+
+                latestRender = data;
+
+                website.contentWindow.postMessage(
+
+                    data,
+
+                    origin
+
+                );
+
+                return;
+
+            }
+
+
+            /* Website to Streamlit */
+
+            if (event.source !== website.contentWindow) {
+
+                return;
+
+            }
+
+
+            if (
+
+                data.type === "streamlit:setComponentValue"
+
+            ) {
+
+                sendToStreamlit(
+
+                    "streamlit:setComponentValue",
+
+                    {
+
+                        value: data.value,
+
+                        dataType: "json"
+
+                    }
+
+                );
+
+            }
+
+
+            if (
+
+                data.type === "streamlit:componentReady" &&
+
+                latestRender
+
+            ) {
+
+                website.contentWindow.postMessage(
+
+                    latestRender,
+
+                    origin
+
+                );
+
+            }
+
+        });
+
+
+        /* Restore communication after navigation */
+
+        website.addEventListener("load", () => {
+
+            if (latestRender) {
+
+                website.contentWindow.postMessage(
+
+                    latestRender,
+
+                    origin
+
+                );
+
+            }
+
+        });
+
+
+        /* Initialize Streamlit component */
+
+        sendToStreamlit(
+
+            "streamlit:componentReady",
+
+            {
+
+                apiVersion: 1
+
+            }
+
+        );
+
+        updateHeight();
+
+        window.addEventListener(
+
+            "resize",
+
+            updateHeight
+
+        );
+
+
+        /* Load your actual homepage */
+
+        const pageKey = "visionpulse.public.location.v1";
+        const pages = new Set(["home.html", "solution.html", "contact.html", "login.html"]);
+        let restore = null;
+
+        try {
+            const saved = JSON.parse(sessionStorage.getItem(pageKey));
+            if (saved && pages.has(saved.file)) restore = saved;
+        } catch {}
+
+        website.addEventListener("load", () => {
+            const child = website.contentWindow;
+            let file;
+            try {
+                file = child.location.pathname.split("/").pop();
+            } catch {
+                return;
+            }
+            if (!pages.has(file)) return;
+
+            function remember() {
+                const hash = file === "login.html"
+                    ? (child.document.getElementById("signup")?.checked ? "#signup" : "")
+                    : child.location.hash;
+                try {
+                    sessionStorage.setItem(pageKey, JSON.stringify({file, hash, y: child.scrollY}));
+                } catch {}
+            }
+
+            const offset = restore?.file === file ? Number(restore.y) : 0;
+            restore = null;
+            if (Number.isFinite(offset) && offset > 0) child.scrollTo(0, offset);
+
+            remember();
+            child.addEventListener("scroll", remember, {passive: true});
+            child.addEventListener("hashchange", remember);
+            child.document.addEventListener("change", remember);
+        });
+
+        const hash = typeof restore?.hash === "string" && restore.hash.startsWith("#")
+            ? restore.hash : "";
+        website.src = restore ? restore.file + hash : "home.html";
+
+    </script>
+
+</body>
+
+</html>
