@@ -8,7 +8,7 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg libgl1 libglib2.0-0 \
+    && apt-get install -y --no-install-recommends caddy ffmpeg libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY cctv-frontend/requirements.txt /tmp/frontend-requirements.txt
@@ -18,10 +18,12 @@ RUN python -m pip install --index-url https://download.pytorch.org/whl/cpu \
         "torch>=2.2,<3" "torchvision>=0.17,<1" \
     && python -m pip install \
         -r /tmp/frontend-requirements.txt \
-        -r /tmp/backend-requirements.txt
+        -r /tmp/backend-requirements.txt "aiohttp>=3.11,<4"
 
 COPY cctv-backend /app/cctv-backend
 COPY cctv-frontend /app/cctv-frontend
+COPY camera_bridge.py /app/camera_bridge.py
+COPY deploy /app/deploy
 
 WORKDIR /app/cctv-backend
 RUN python -m backend.setup_models
@@ -31,4 +33,4 @@ RUN ln -s /var/data/frontend /app/cctv-frontend/data
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "mkdir -p /var/data/frontend /var/data/backend && exec python -m streamlit run app.py --server.address 0.0.0.0 --server.port \"${PORT:-10000}\""]
+CMD ["bash", "/app/deploy/start-render.sh"]

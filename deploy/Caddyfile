@@ -1,0 +1,16 @@
+{
+    admin off
+}
+
+http://:{$PORT:10000} {
+    @media path /_vp/connect /_vp/reply/* /_vp/camera/* /_vp/media/*
+    handle @media {
+        reverse_proxy 127.0.0.1:8770 {
+            flush_interval 100ms
+        }
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:8501
+    }
+}

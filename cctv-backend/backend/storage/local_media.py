@@ -77,7 +77,7 @@ def serve(handler):
     handler.send_header("Content-Length",str(end-start+1))
     if request:
         handler.send_header("Content-Range",f"bytes {start}-{end}/{size}")
-    if download:
+    if download == "1":
         handler.send_header("Content-Disposition",f'attachment; filename="{identifier}_{kind}{path.suffix}"')
     handler.end_headers()
     with path.open("rb") as source:

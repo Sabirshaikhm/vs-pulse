@@ -17,13 +17,37 @@ _startup_lock = threading.Lock()
 _worker = None
 
 
-def post(operation, **options):
+def local_origin():
     port = int(os.getenv("VISIONPULSE_PORT", "8765"))
+    return f"http://127.0.0.1:{port}"
+
+
+def bridge_enabled():
+    return bool(os.getenv("RENDER_EXTERNAL_URL") and os.getenv("VISIONPULSE_CAMERA_KEY", "").strip())
+
+
+def media_origin(camera=False):
+    public_url = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
+    if public_url:
+        return public_url + ("/_vp/camera" if camera and bridge_enabled() else "/_vp/media")
+    return local_origin()
+
+
+def post(operation, **options):
+    origin = local_origin()
     headers = {"X-VisionPulse": "1", **options.pop("headers", {})}
     short_request = operation in {"health", "api.version"} or operation.startswith("live_camera.")
+    if bridge_enabled():
+        payload = options.get("json", [])
+        ticket = operation == "media.ticket" and payload and payload[0] and str(payload[0][0]).startswith("live_")
+        if operation.startswith("live_camera.") or ticket:
+            origin = "http://127.0.0.1:8770/internal"
+            headers["Authorization"] = "Bearer " + os.environ["VISIONPULSE_CAMERA_KEY"].strip()
+            short_request = True
+
     with requests.Session() as client:
         client.trust_env = False  # Keep loopback traffic off system proxies.
-        return client.post(f"http://127.0.0.1:{port}/{operation}", headers=headers,
+        return client.post(f"{origin}/{operation}", headers=headers,
                            timeout=(2, 8) if short_request else (5, 3600),
                            stream=True, allow_redirects=False, **options)
 
@@ -109,8 +133,8 @@ def upload(filename, payload):
 
 def local_url(identifier,kind,download=False):
     path = call("media.ticket",identifier,kind,download)
-    port = int(os.getenv("VISIONPULSE_PORT","8765"))
-    return f"http://127.0.0.1:{port}{path}" if path else None
+    origin = media_origin(camera=identifier.startswith("live_"))
+    return origin + path if path else None
 
 
 def media(video, kind):

@@ -1,6 +1,5 @@
 """Shared controls and readings for the local camera dashboard."""
 
-import os
 import re
 from html import escape
 from uuid import uuid4
@@ -10,7 +9,7 @@ import streamlit as st
 import streamlit.components.v1 as html
 from requests import RequestException
 
-from frontend.api import call, local_url
+from frontend.api import call, local_url, media_origin
 from frontend.ui import navigation
 
 API_ERRORS = (RequestException, ConnectionError, RuntimeError)
@@ -62,8 +61,7 @@ def jump(label, page, key):
 
 
 def show_video(path):
-    port = int(os.getenv("VISIONPULSE_PORT", "8765"))
-    origin = f"http://127.0.0.1:{port}"
+    origin = media_origin(camera=True)
     requested_url = escape(origin + path, quote=True)
     annotated_url = escape(origin + path.removesuffix("/preview"), quote=True)
 

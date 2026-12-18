@@ -28,6 +28,7 @@ from frontend.pages import (
 )
 from frontend.public_site import render
 from frontend.ui import layout
+from frontend.workspace import require_workspace
 
 
 PAGE_REGISTRY = {
@@ -154,6 +155,8 @@ def render_dashboard() -> None:
     if not user:
         st.stop()
         return
+
+    require_workspace(user)
 
     try:
         check_connection()
