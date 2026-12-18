@@ -155,6 +155,17 @@ def render_dashboard() -> None:
         st.stop()
         return
 
+    try:
+        check_connection()
+    except (ConnectionError, RequestException) as error:
+        st.error(f"VisionPulse backend unavailable. {error}")
+
+        if st.button("Retry connection", type="primary"):
+            st.rerun()
+
+        st.stop()
+        return
+
     layout.inject_theme_assets()
 
     if st.session_state.get("vp_live_stream_path"):
@@ -165,17 +176,6 @@ def render_dashboard() -> None:
             st.query_params["vp_profile"] = "1"
         st.session_state["vp_profile_open"] = True
         profile_page(on_logout=logout_user)
-        return
-
-    try:
-        check_connection()
-    except (ConnectionError, RequestException) as error:
-        st.error(f"VisionPulse backend unavailable. {error}")
-
-        if st.button("Retry connection", type="primary"):
-            st.rerun()
-
-        st.stop()
         return
 
     if st.session_state.pop("vp_restore_activity", False):
